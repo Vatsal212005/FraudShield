@@ -1,0 +1,8 @@
+# Install after requirements.lock. Benchmark-only dependencies are intentionally outside the serving image.
+catboost==1.2.10
+colorlog==6.12.0
+graphviz==0.21
+narwhals==2.30.0
+optuna==4.5.0
+plotly==7.2.0
+psutil==7.2.2
