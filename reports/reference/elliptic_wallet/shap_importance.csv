@@ -1,0 +1,13 @@
+,mean_absolute_shap
+current_send_count,0.019676804704732626
+current_receive_count,0.04591571005997929
+prior_send_count,0.0
+prior_receive_count,0.0
+prior_tx_degree,0.0
+current_tx_degree,0.1871983951026096
+current_coactor_count,0.533648747524898
+send_share,0.15587740981625742
+receive_share,0.5802915806668595
+coactors_per_tx,0.5746663195830259
+role_overlap,0.0023032424174269355
+activity_shift,0.320512967464006

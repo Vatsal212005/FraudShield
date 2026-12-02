@@ -1,0 +1,16 @@
+,importance
+amount,0.15342073
+night,0.009634779
+weekend,0.010816702
+customer_1d_count,0.009335519
+customer_1d_mean,0.06150467
+customer_7d_count,0.009388101
+customer_7d_mean,0.03200275
+customer_30d_count,0.011053756
+customer_30d_mean,0.03276787
+context_1d_confirmed_rate,0.039464895
+context_1d_confirmed_count,0.012584552
+context_7d_confirmed_rate,0.49510866
+context_7d_confirmed_count,0.010555395
+context_30d_confirmed_rate,0.10325115
+context_30d_confirmed_count,0.009110479

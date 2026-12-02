@@ -1,0 +1,34 @@
+{
+  "ablations": [
+    {
+      "removed": "behavior",
+      "columns": [
+        "count_1m",
+        "count_5m",
+        "count_1h",
+        "count_24h",
+        "historical_mean_amount",
+        "amount_deviation",
+        "seconds_since_previous",
+        "unique_recipients_24h",
+        "failed_count_24h",
+        "merchant_interactions"
+      ],
+      "test_pr_auc": 0.5388422102797771,
+      "delta_pr_auc": -0.21109573990184594,
+      "estimated_loss": 29093.92
+    },
+    {
+      "removed": "device_geo",
+      "columns": [
+        "new_device",
+        "other_accounts_on_device",
+        "unusual_country",
+        "distance_km"
+      ],
+      "test_pr_auc": 0.6583128192245592,
+      "delta_pr_auc": -0.09162513095706382,
+      "estimated_loss": 20658.96
+    }
+  ]
+}

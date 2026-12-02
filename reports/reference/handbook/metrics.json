@@ -1,0 +1,942 @@
+{
+  "dataset": "handbook",
+  "provenance": "public_handbook_simulated",
+  "target": "transaction fraud",
+  "run_id": "4660bfa6ee9d4866a77abd5635cffb1a",
+  "selected": "weighted_ensemble",
+  "benchmark_protocol": "temporal",
+  "protocol_description": "later chronological holdout with a seven-day training-label embargo",
+  "evaluation_scope": "retrospective labeled holdout; no independent external labels",
+  "feature_availability": "transaction fields and past histories; training-only terminal labels with seven-day confirmation delay",
+  "feature_schema": "benchmark-v3",
+  "candidate_models": {
+    "weights": {
+      "xgboost": 0.5,
+      "lightgbm": 0.5
+    },
+    "candidate_folds": {
+      "handbook_tree": [
+        {
+          "ap": 0.2835957790516921,
+          "roc_auc": 0.6411457233481402,
+          "prevalence": 0.008844482439267649,
+          "lift": 32.06471164356506,
+          "recall_at_fpr_01": 0.28272251308900526
+        },
+        {
+          "ap": 0.30113960283216706,
+          "roc_auc": 0.6527083061838264,
+          "prevalence": 0.008959036584253262,
+          "lift": 33.61294487416887,
+          "recall_at_fpr_01": 0.3058384249830278
+        }
+      ],
+      "lightgbm": [
+        {
+          "ap": 0.4399938519352501,
+          "roc_auc": 0.7799119031534272,
+          "prevalence": 0.008844482439267649,
+          "lift": 49.74783487406449,
+          "recall_at_fpr_01": 0.45428916633105115
+        },
+        {
+          "ap": 0.4079800345443945,
+          "roc_auc": 0.7517192215710007,
+          "prevalence": 0.008959036584253262,
+          "lift": 45.53838247088705,
+          "recall_at_fpr_01": 0.45349626612355737
+        }
+      ],
+      "lightgbm_regularized": [
+        {
+          "ap": 0.4380493197435832,
+          "roc_auc": 0.7583546242582908,
+          "prevalence": 0.008844482439267649,
+          "lift": 49.52797665115327,
+          "recall_at_fpr_01": 0.49496576721707614
+        },
+        {
+          "ap": 0.3944082131793486,
+          "roc_auc": 0.7295415387061912,
+          "prevalence": 0.008959036584253262,
+          "lift": 44.02350737941792,
+          "recall_at_fpr_01": 0.4575695858791582
+        }
+      ],
+      "xgboost": [
+        {
+          "ap": 0.44727264184047444,
+          "roc_auc": 0.78168015333342,
+          "prevalence": 0.008844482439267649,
+          "lift": 50.570810096776,
+          "recall_at_fpr_01": 0.4510672573499799
+        },
+        {
+          "ap": 0.40937166048280815,
+          "roc_auc": 0.7298226056313833,
+          "prevalence": 0.008959036584253262,
+          "lift": 45.69371456773992,
+          "recall_at_fpr_01": 0.4147997284453496
+        }
+      ],
+      "lightgbm_behavior": [
+        {
+          "ap": 0.35474744876223496,
+          "roc_auc": 0.7036591806491237,
+          "prevalence": 0.008844482439267649,
+          "lift": 40.10946386045504,
+          "recall_at_fpr_01": 0.36488119210632297
+        },
+        {
+          "ap": 0.3325767986476501,
+          "roc_auc": 0.687220290289758,
+          "prevalence": 0.008959036584253262,
+          "lift": 37.12193777980542,
+          "recall_at_fpr_01": 0.3496266123557366
+        }
+      ]
+    },
+    "selection_folds": [
+      {
+        "ap": 0.45161042171690696,
+        "roc_auc": 0.7818792488389525,
+        "prevalence": 0.008844482439267649,
+        "lift": 51.0612604884432,
+        "recall_at_fpr_01": 0.4530809504631494
+      },
+      {
+        "ap": 0.41863803598187055,
+        "roc_auc": 0.7386316045777179,
+        "prevalence": 0.008959036584253262,
+        "lift": 46.728019474514085,
+        "recall_at_fpr_01": 0.44636795655125594
+      }
+    ],
+    "fit_counts": {
+      "handbook_tree": [
+        null,
+        null
+      ],
+      "lightgbm": [
+        126,
+        36
+      ],
+      "lightgbm_regularized": [
+        34,
+        31
+      ],
+      "xgboost": [
+        144,
+        140
+      ],
+      "lightgbm_behavior": [
+        66,
+        43
+      ]
+    },
+    "specs": {
+      "handbook_tree": {
+        "algorithm": "decision_tree",
+        "depth": 2,
+        "features": "delayed"
+      },
+      "lightgbm": {
+        "algorithm": "lightgbm",
+        "trees": 220,
+        "leaves": 31,
+        "depth": 7,
+        "features": "delayed"
+      },
+      "lightgbm_regularized": {
+        "algorithm": "lightgbm",
+        "trees": 260,
+        "leaves": 20,
+        "depth": 5,
+        "reg": 4,
+        "features": "delayed"
+      },
+      "xgboost": {
+        "algorithm": "xgboost",
+        "trees": 145,
+        "depth": 5,
+        "columns": 0.84,
+        "features": "delayed"
+      },
+      "lightgbm_behavior": {
+        "algorithm": "lightgbm",
+        "trees": 230,
+        "leaves": 24,
+        "depth": 6
+      }
+    }
+  },
+  "features": [
+    "transaction_amount",
+    "hour",
+    "day_of_week",
+    "weekend",
+    "night",
+    "customer_mean",
+    "customer_std",
+    "customer_deviation",
+    "customer_prior_count",
+    "customer_seconds_since",
+    "customer_1m_count",
+    "customer_1m_mean",
+    "customer_1d_count",
+    "customer_1d_mean",
+    "customer_7d_count",
+    "customer_7d_mean",
+    "customer_30d_count",
+    "customer_30d_mean",
+    "terminal_mean",
+    "terminal_std",
+    "terminal_deviation",
+    "terminal_prior_count",
+    "terminal_seconds_since",
+    "terminal_1d_count",
+    "terminal_1d_mean",
+    "terminal_7d_count",
+    "terminal_7d_mean",
+    "terminal_30d_count",
+    "terminal_30d_mean",
+    "customer_terminal_mean",
+    "customer_terminal_std",
+    "customer_terminal_deviation",
+    "customer_terminal_prior_count",
+    "customer_terminal_seconds_since",
+    "customer_terminal_7d_count",
+    "customer_terminal_7d_mean",
+    "new_terminal",
+    "customer_median",
+    "customer_3d_count",
+    "customer_3d_mean",
+    "customer_14d_count",
+    "customer_14d_mean",
+    "amount_vs_card_median",
+    "terminal_local_mean",
+    "terminal_local_std",
+    "terminal_local_deviation",
+    "terminal_local_prior_count",
+    "terminal_local_seconds_since",
+    "terminal_local_3h_count",
+    "terminal_local_3h_mean",
+    "terminal_local_3d_count",
+    "terminal_local_3d_mean",
+    "context_1d_confirmed_rate",
+    "context_1d_confirmed_count",
+    "context_7d_confirmed_rate",
+    "context_7d_confirmed_count",
+    "context_30d_confirmed_rate",
+    "context_30d_confirmed_count"
+  ],
+  "member_features": {
+    "xgboost": [
+      "transaction_amount",
+      "hour",
+      "day_of_week",
+      "weekend",
+      "night",
+      "customer_mean",
+      "customer_std",
+      "customer_deviation",
+      "customer_prior_count",
+      "customer_seconds_since",
+      "customer_1m_count",
+      "customer_1m_mean",
+      "customer_1d_count",
+      "customer_1d_mean",
+      "customer_7d_count",
+      "customer_7d_mean",
+      "customer_30d_count",
+      "customer_30d_mean",
+      "terminal_mean",
+      "terminal_std",
+      "terminal_deviation",
+      "terminal_prior_count",
+      "terminal_seconds_since",
+      "terminal_1d_count",
+      "terminal_1d_mean",
+      "terminal_7d_count",
+      "terminal_7d_mean",
+      "terminal_30d_count",
+      "terminal_30d_mean",
+      "customer_terminal_mean",
+      "customer_terminal_std",
+      "customer_terminal_deviation",
+      "customer_terminal_prior_count",
+      "customer_terminal_seconds_since",
+      "customer_terminal_7d_count",
+      "customer_terminal_7d_mean",
+      "new_terminal",
+      "customer_median",
+      "customer_3d_count",
+      "customer_3d_mean",
+      "customer_14d_count",
+      "customer_14d_mean",
+      "amount_vs_card_median",
+      "terminal_local_mean",
+      "terminal_local_std",
+      "terminal_local_deviation",
+      "terminal_local_prior_count",
+      "terminal_local_seconds_since",
+      "terminal_local_3h_count",
+      "terminal_local_3h_mean",
+      "terminal_local_3d_count",
+      "terminal_local_3d_mean",
+      "context_1d_confirmed_rate",
+      "context_1d_confirmed_count",
+      "context_7d_confirmed_rate",
+      "context_7d_confirmed_count",
+      "context_30d_confirmed_rate",
+      "context_30d_confirmed_count"
+    ],
+    "lightgbm": [
+      "transaction_amount",
+      "hour",
+      "day_of_week",
+      "weekend",
+      "night",
+      "customer_mean",
+      "customer_std",
+      "customer_deviation",
+      "customer_prior_count",
+      "customer_seconds_since",
+      "customer_1m_count",
+      "customer_1m_mean",
+      "customer_1d_count",
+      "customer_1d_mean",
+      "customer_7d_count",
+      "customer_7d_mean",
+      "customer_30d_count",
+      "customer_30d_mean",
+      "terminal_mean",
+      "terminal_std",
+      "terminal_deviation",
+      "terminal_prior_count",
+      "terminal_seconds_since",
+      "terminal_1d_count",
+      "terminal_1d_mean",
+      "terminal_7d_count",
+      "terminal_7d_mean",
+      "terminal_30d_count",
+      "terminal_30d_mean",
+      "customer_terminal_mean",
+      "customer_terminal_std",
+      "customer_terminal_deviation",
+      "customer_terminal_prior_count",
+      "customer_terminal_seconds_since",
+      "customer_terminal_7d_count",
+      "customer_terminal_7d_mean",
+      "new_terminal",
+      "customer_median",
+      "customer_3d_count",
+      "customer_3d_mean",
+      "customer_14d_count",
+      "customer_14d_mean",
+      "amount_vs_card_median",
+      "terminal_local_mean",
+      "terminal_local_std",
+      "terminal_local_deviation",
+      "terminal_local_prior_count",
+      "terminal_local_seconds_since",
+      "terminal_local_3h_count",
+      "terminal_local_3h_mean",
+      "terminal_local_3d_count",
+      "terminal_local_3d_mean",
+      "context_1d_confirmed_rate",
+      "context_1d_confirmed_count",
+      "context_7d_confirmed_rate",
+      "context_7d_confirmed_count",
+      "context_30d_confirmed_rate",
+      "context_30d_confirmed_count"
+    ]
+  },
+  "metrics": {
+    "weighted_ensemble": {
+      "n": 263123,
+      "positives": 2330,
+      "precision": 0.7654830718414534,
+      "recall": 0.39785407725321886,
+      "f1": 0.5235809093476419,
+      "pr_auc": 0.43446845604767487,
+      "roc_auc": 0.7344582351658409,
+      "false_positive_rate": 0.0010889862841410621,
+      "false_negative_rate": 0.6021459227467811,
+      "confusion_matrix": [
+        [
+          260509,
+          284
+        ],
+        [
+          1403,
+          927
+        ]
+      ],
+      "fraud_amount_recall": 0.7420304984651058,
+      "estimated_loss": 125412.44199999998,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 1.2493999965954572,
+      "brier": 0.005736966923111468,
+      "review_rate": 0.004602410279603075,
+      "block_rate": 0.0,
+      "approved_count": 261912,
+      "review_count": 1211,
+      "blocked_count": 0,
+      "approve_all_cost": 299672.13,
+      "threshold": 0.2676478562213028,
+      "raw_ap": 0.43446845604767487,
+      "fpr_at_threshold": 0.0010889862841410621,
+      "fixed_probability_f1": 0.5192546583850932,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.39570815450643776,
+          "validation_threshold": 0.2546055809683861,
+          "validation_fpr": 0.0009972873783309398,
+          "test_recall_at_validation_threshold": 0.3987124463519313,
+          "test_fpr_at_validation_threshold": 0.0011810132940684758
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.4446351931330472,
+          "validation_threshold": 0.03520793849757648,
+          "validation_fpr": 0.009997422395699083,
+          "test_recall_at_validation_threshold": 0.44892703862660943,
+          "test_fpr_at_validation_threshold": 0.012051703841744218
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.5085836909871244,
+          "validation_threshold": 0.008419920933498972,
+          "validation_fpr": 0.04999938628469026,
+          "test_recall_at_validation_threshold": 0.5201716738197425,
+          "test_fpr_at_validation_threshold": 0.058490833726365356
+        }
+      ],
+      "cost_policy": {
+        "n": 263123,
+        "positives": 2330,
+        "precision": 0.16969147005444646,
+        "recall": 0.4815450643776824,
+        "f1": 0.2509505703422053,
+        "pr_auc": 0.43446845604767487,
+        "roc_auc": 0.7344582351658409,
+        "false_positive_rate": 0.021051178520895882,
+        "false_negative_rate": 0.5184549356223176,
+        "confusion_matrix": [
+          [
+            255303,
+            5490
+          ],
+          [
+            1208,
+            1122
+          ]
+        ],
+        "fraud_amount_recall": 0.7882921578326286,
+        "estimated_loss": 108786.22399999999,
+        "estimated_proxy_cost": null,
+        "precision_at_k": 1.0,
+        "review_k": 50,
+        "inference_ms": 1.2493999965954572,
+        "brier": 0.005736966923111468,
+        "review_rate": 0.024011583936029916,
+        "block_rate": 0.0011173481603660646,
+        "approved_count": 256511,
+        "review_count": 6318,
+        "blocked_count": 294,
+        "approve_all_cost": 299672.13
+      }
+    }
+  },
+  "cost_assumptions": {
+    "missed_fraction": 1.0,
+    "false_decline": 18.0,
+    "review_cost": 3.0,
+    "review_recovery": 0.8,
+    "review_capacity": 0.08,
+    "precision_k": 50,
+    "missing_amount_proxy": 100.0
+  },
+  "calibration_selected": "platt_first_development_window",
+  "total_rows": 1754155,
+  "split": {
+    "train": {
+      "n": 843123,
+      "positives": 7439,
+      "first_time": 1527772163,
+      "last_time": 1535375353
+    },
+    "calibration": {
+      "n": 280740,
+      "positives": 2483,
+      "first_time": 1530470035,
+      "last_time": 1533023494
+    },
+    "policy_validation": {
+      "n": 328830,
+      "positives": 2946,
+      "first_time": 1533023508,
+      "last_time": 1535980152
+    },
+    "test": {
+      "n": 263123,
+      "positives": 2330,
+      "first_time": 1535980156,
+      "last_time": 1538351997
+    }
+  },
+  "development_comparison": {
+    "handbook_tree": {
+      "ap": 0.2923676909419296,
+      "roc_auc": 0.6469270147659834
+    },
+    "lightgbm": {
+      "ap": 0.42398694323982233,
+      "roc_auc": 0.7658155623622139
+    },
+    "lightgbm_regularized": {
+      "ap": 0.4162287664614659,
+      "roc_auc": 0.743948081482241
+    },
+    "xgboost": {
+      "ap": 0.4283221511616413,
+      "roc_auc": 0.7557513794824017
+    },
+    "lightgbm_behavior": {
+      "ap": 0.34366212370494253,
+      "roc_auc": 0.6954397354694408
+    }
+  },
+  "artifact_metadata": {
+    "source_fingerprint": "522074dd56e7396076ce060677e9de5f1ebf05c7bbeffaa37cd2a63810ffe35c",
+    "seed": 42,
+    "cpu_workers": 1,
+    "benchmark_only": true,
+    "reload_verified": true
+  },
+  "reference_evaluation": {
+    "dataset": "handbook",
+    "provenance": "public_handbook_simulated",
+    "target": "transaction fraud",
+    "run_id": "83734450989f408586df6268b76a65aa",
+    "selected": "xgboost",
+    "benchmark_protocol": "reference",
+    "protocol_description": "Handbook July 25\u201331 fit, seven-day delay, August 8\u201314 assessment",
+    "evaluation_scope": "retrospective labeled holdout; no independent external labels",
+    "feature_availability": "transaction fields and past histories; training-only terminal labels with seven-day confirmation delay",
+    "feature_schema": "benchmark-v3",
+    "candidate_models": {
+      "weights": {
+        "xgboost": 1.0
+      },
+      "candidate_folds": {
+        "handbook_tree": [
+          {
+            "ap": 0.5738636678090769,
+            "roc_auc": 0.798589170710633,
+            "prevalence": 0.008961376467425397,
+            "lift": 64.03744669081489,
+            "recall_at_fpr_01": 0.5983333333333334
+          },
+          {
+            "ap": 0.5898290388621962,
+            "roc_auc": 0.8110552359041144,
+            "prevalence": 0.008021070274152999,
+            "lift": 73.53495465098395,
+            "recall_at_fpr_01": 0.6231343283582089
+          }
+        ],
+        "lightgbm": [
+          {
+            "ap": 0.6763548588288918,
+            "roc_auc": 0.9004643025790959,
+            "prevalence": 0.008961376467425397,
+            "lift": 75.47443869671604,
+            "recall_at_fpr_01": 0.7383333333333333
+          },
+          {
+            "ap": 0.6609679660547237,
+            "roc_auc": 0.9038394282884996,
+            "prevalence": 0.008021070274152999,
+            "lift": 82.40396149932997,
+            "recall_at_fpr_01": 0.7182835820895522
+          }
+        ],
+        "lightgbm_regularized": [
+          {
+            "ap": 0.6781093071923813,
+            "roc_auc": 0.8996076096894435,
+            "prevalence": 0.008961376467425397,
+            "lift": 75.67021758959783,
+            "recall_at_fpr_01": 0.7516666666666667
+          },
+          {
+            "ap": 0.6651453101573449,
+            "roc_auc": 0.9045062803740169,
+            "prevalence": 0.008021070274152999,
+            "lift": 82.92475784692988,
+            "recall_at_fpr_01": 0.7257462686567164
+          }
+        ],
+        "xgboost": [
+          {
+            "ap": 0.6919306194538601,
+            "roc_auc": 0.8966860324923893,
+            "prevalence": 0.008961376467425397,
+            "lift": 77.21253782485626,
+            "recall_at_fpr_01": 0.7483333333333333
+          },
+          {
+            "ap": 0.6888997044823686,
+            "roc_auc": 0.9031108402817557,
+            "prevalence": 0.008021070274152999,
+            "lift": 85.88625718718247,
+            "recall_at_fpr_01": 0.7369402985074627
+          }
+        ],
+        "lightgbm_behavior": [
+          {
+            "ap": 0.2669641364146488,
+            "roc_auc": 0.6815601169484884,
+            "prevalence": 0.008961376467425397,
+            "lift": 29.790527982510657,
+            "recall_at_fpr_01": 0.355
+          },
+          {
+            "ap": 0.22842975021415765,
+            "roc_auc": 0.6962629404795357,
+            "prevalence": 0.008021070274152999,
+            "lift": 28.478711993117297,
+            "recall_at_fpr_01": 0.332089552238806
+          }
+        ]
+      },
+      "selection_folds": [
+        {
+          "ap": 0.6919306194538601,
+          "roc_auc": 0.8966860324923893,
+          "prevalence": 0.008961376467425397,
+          "lift": 77.21253782485626,
+          "recall_at_fpr_01": 0.7483333333333333
+        },
+        {
+          "ap": 0.6888997044823686,
+          "roc_auc": 0.9031108402817557,
+          "prevalence": 0.008021070274152999,
+          "lift": 85.88625718718247,
+          "recall_at_fpr_01": 0.7369402985074627
+        }
+      ],
+      "fit_counts": {
+        "handbook_tree": [
+          null,
+          null
+        ],
+        "lightgbm": [
+          175,
+          78
+        ],
+        "lightgbm_regularized": [
+          233,
+          151
+        ],
+        "xgboost": [
+          132,
+          128
+        ],
+        "lightgbm_behavior": [
+          116,
+          105
+        ]
+      },
+      "specs": {
+        "handbook_tree": {
+          "algorithm": "decision_tree",
+          "depth": 2,
+          "features": "delayed"
+        },
+        "lightgbm": {
+          "algorithm": "lightgbm",
+          "trees": 220,
+          "leaves": 31,
+          "depth": 7,
+          "features": "delayed"
+        },
+        "lightgbm_regularized": {
+          "algorithm": "lightgbm",
+          "trees": 260,
+          "leaves": 20,
+          "depth": 5,
+          "reg": 4,
+          "features": "delayed"
+        },
+        "xgboost": {
+          "algorithm": "xgboost",
+          "trees": 145,
+          "depth": 5,
+          "columns": 0.84,
+          "features": "delayed"
+        },
+        "lightgbm_behavior": {
+          "algorithm": "lightgbm",
+          "trees": 230,
+          "leaves": 24,
+          "depth": 6
+        }
+      }
+    },
+    "features": [
+      "amount",
+      "night",
+      "weekend",
+      "customer_1d_count",
+      "customer_1d_mean",
+      "customer_7d_count",
+      "customer_7d_mean",
+      "customer_30d_count",
+      "customer_30d_mean",
+      "context_1d_confirmed_rate",
+      "context_1d_confirmed_count",
+      "context_7d_confirmed_rate",
+      "context_7d_confirmed_count",
+      "context_30d_confirmed_rate",
+      "context_30d_confirmed_count"
+    ],
+    "member_features": {
+      "xgboost": [
+        "amount",
+        "night",
+        "weekend",
+        "customer_1d_count",
+        "customer_1d_mean",
+        "customer_7d_count",
+        "customer_7d_mean",
+        "customer_30d_count",
+        "customer_30d_mean",
+        "context_1d_confirmed_rate",
+        "context_1d_confirmed_count",
+        "context_7d_confirmed_rate",
+        "context_7d_confirmed_count",
+        "context_30d_confirmed_rate",
+        "context_30d_confirmed_count"
+      ]
+    },
+    "metrics": {
+      "xgboost": {
+        "n": 67080,
+        "positives": 568,
+        "precision": 0.7911832946635731,
+        "recall": 0.6003521126760564,
+        "f1": 0.6826826826826827,
+        "pr_auc": 0.6941634068627464,
+        "roc_auc": 0.9049496680891218,
+        "false_positive_rate": 0.0013531392831368776,
+        "false_negative_rate": 0.3996478873239437,
+        "confusion_matrix": [
+          [
+            66422,
+            90
+          ],
+          [
+            227,
+            341
+          ]
+        ],
+        "fraud_amount_recall": 0.7302111717416143,
+        "estimated_loss": 26237.931999999997,
+        "estimated_proxy_cost": null,
+        "precision_at_k": 1.0,
+        "review_k": 50,
+        "inference_ms": 0.26539999817032367,
+        "brier": 0.0037864593473102472,
+        "review_rate": 0.006425163983303518,
+        "block_rate": 0.0,
+        "approved_count": 66649,
+        "review_count": 431,
+        "blocked_count": 0,
+        "approve_all_cost": 59988.14,
+        "threshold": 0.2791483941798123,
+        "raw_ap": 0.6941634068627464,
+        "fpr_at_threshold": 0.0013531392831368776,
+        "fixed_probability_f1": 0.6872246696035242,
+        "fixed_fpr_recall": [
+          {
+            "target_fpr": 0.001,
+            "test_roc_recall_at_target_fpr": 0.5827464788732394,
+            "validation_threshold": 0.44478912623442873,
+            "validation_fpr": 0.0009956553222302679,
+            "test_recall_at_validation_threshold": 0.5616197183098591,
+            "test_fpr_at_validation_threshold": 0.0008269184508058696
+          },
+          {
+            "target_fpr": 0.01,
+            "test_roc_recall_at_target_fpr": 0.7288732394366197,
+            "validation_threshold": 0.04620794755875152,
+            "validation_fpr": 0.009986724595703596,
+            "test_recall_at_validation_threshold": 0.7288732394366197,
+            "test_fpr_at_validation_threshold": 0.00980274236228049
+          },
+          {
+            "target_fpr": 0.05,
+            "test_roc_recall_at_target_fpr": 0.795774647887324,
+            "validation_threshold": 0.005742416778309334,
+            "validation_fpr": 0.04999396572531982,
+            "test_recall_at_validation_threshold": 0.8028169014084507,
+            "test_fpr_at_validation_threshold": 0.057748977628097185
+          }
+        ],
+        "cost_policy": {
+          "n": 67080,
+          "positives": 568,
+          "precision": 0.22037317196167422,
+          "recall": 0.7693661971830986,
+          "f1": 0.3426107408859271,
+          "pr_auc": 0.6941634068627464,
+          "roc_auc": 0.9049496680891218,
+          "false_positive_rate": 0.023243925908106807,
+          "false_negative_rate": 0.2306338028169014,
+          "confusion_matrix": [
+            [
+              64966,
+              1546
+            ],
+            [
+              131,
+              437
+            ]
+          ],
+          "fraud_amount_recall": 0.897544247913004,
+          "estimated_loss": 22856.929999999997,
+          "estimated_proxy_cost": null,
+          "precision_at_k": 1.0,
+          "review_k": 50,
+          "inference_ms": 0.26539999817032367,
+          "brier": 0.0037864593473102472,
+          "review_rate": 0.029546809779367918,
+          "block_rate": 1.4907573047107931e-05,
+          "approved_count": 65097,
+          "review_count": 1982,
+          "blocked_count": 1,
+          "approve_all_cost": 59988.14
+        }
+      }
+    },
+    "cost_assumptions": {
+      "missed_fraction": 1.0,
+      "false_decline": 18.0,
+      "review_cost": 3.0,
+      "review_recovery": 0.8,
+      "review_capacity": 0.08,
+      "precision_k": 50,
+      "missing_amount_proxy": 100.0
+    },
+    "calibration_selected": "platt_first_development_window",
+    "total_rows": 1754155,
+    "split": {
+      "train": {
+        "n": 67240,
+        "positives": 598,
+        "first_time": 1532476829,
+        "last_time": 1533081533
+      },
+      "calibration": {
+        "n": 66954,
+        "positives": 600,
+        "first_time": 1530662423,
+        "last_time": 1531267195
+      },
+      "policy_validation": {
+        "n": 66824,
+        "positives": 536,
+        "first_time": 1531872178,
+        "last_time": 1532476746
+      },
+      "test": {
+        "n": 67080,
+        "positives": 568,
+        "first_time": 1533686474,
+        "last_time": 1534291183
+      }
+    },
+    "development_comparison": {
+      "handbook_tree": {
+        "ap": 0.5818463533356366,
+        "roc_auc": 0.8048222033073738
+      },
+      "lightgbm": {
+        "ap": 0.6686614124418078,
+        "roc_auc": 0.9021518654337978
+      },
+      "lightgbm_regularized": {
+        "ap": 0.6716273086748631,
+        "roc_auc": 0.9020569450317302
+      },
+      "xgboost": {
+        "ap": 0.6904151619681144,
+        "roc_auc": 0.8998984363870726
+      },
+      "lightgbm_behavior": {
+        "ap": 0.24769694331440323,
+        "roc_auc": 0.6889115287140121
+      }
+    },
+    "reference_check": {
+      "ap": 0.4963291403295811,
+      "roc_auc": 0.763183538070803,
+      "prevalence": 0.00660785390635727,
+      "lift": 75.11200268094211,
+      "recall_at_fpr_01": 0.5272727272727272,
+      "model": "handbook_tree",
+      "threshold": 0.5,
+      "f1": 0.64,
+      "n": 58264,
+      "positives": 385,
+      "eligibility": "already confirmed compromised cards excluded"
+    },
+    "reference_eligible_metrics": {
+      "n": 58264,
+      "positives": 385,
+      "precision": 0.7429577464788732,
+      "recall": 0.548051948051948,
+      "f1": 0.6307922272047832,
+      "pr_auc": 0.6286937097916675,
+      "roc_auc": 0.8792054539216723,
+      "false_positive_rate": 0.0012612519221133745,
+      "false_negative_rate": 0.45194805194805193,
+      "confusion_matrix": [
+        [
+          57806,
+          73
+        ],
+        [
+          174,
+          211
+        ]
+      ],
+      "fraud_amount_recall": 0.6591148365445078,
+      "estimated_loss": 16593.852,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 0.26539999817032367,
+      "brier": 0.003326164990842124,
+      "review_rate": 0.004874364959494714,
+      "block_rate": 0.0,
+      "approved_count": 57980,
+      "review_count": 284,
+      "blocked_count": 0,
+      "approve_all_cost": 33301.42
+    },
+    "artifact_metadata": {
+      "source_fingerprint": "522074dd56e7396076ce060677e9de5f1ebf05c7bbeffaa37cd2a63810ffe35c",
+      "seed": 42,
+      "cpu_workers": 1,
+      "benchmark_only": true,
+      "reload_verified": true
+    }
+  }
+}

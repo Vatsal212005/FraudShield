@@ -1,0 +1,865 @@
+{
+  "dataset": "synthetic_payment",
+  "provenance": "fraudshield_synthetic",
+  "target": "simulated payment fraud",
+  "run_id": "4c04f9f7be5b47229662889dafde2ef5",
+  "seed": 42,
+  "selected": "lightgbm",
+  "cost_assumptions": {
+    "missed_fraction": 1.0,
+    "false_decline": 18.0,
+    "review_cost": 3.0,
+    "review_recovery": 0.8,
+    "review_capacity": 0.08,
+    "precision_k": 50,
+    "missing_amount_proxy": 100.0
+  },
+  "selection": "lowest validation cost among deployable supervised models, then validation AP",
+  "features": [
+    "amount_usd",
+    "hour",
+    "day_of_week",
+    "is_crypto_transfer",
+    "account_age_days",
+    "count_1m",
+    "count_5m",
+    "count_1h",
+    "count_24h",
+    "historical_mean_amount",
+    "amount_deviation",
+    "seconds_since_previous",
+    "unique_recipients_24h",
+    "failed_count_24h",
+    "merchant_interactions",
+    "new_device",
+    "other_accounts_on_device",
+    "unusual_country",
+    "distance_km"
+  ],
+  "metrics": {
+    "rules": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.37449741527857555,
+      "recall": 0.6694045174537988,
+      "f1": 0.48029465930018417,
+      "pr_auc": 0.47514343970212364,
+      "roc_auc": 0.7898462842904276,
+      "false_positive_rate": 0.12235955056179776,
+      "false_negative_rate": 0.33059548254620125,
+      "confusion_matrix": [
+        [
+          7811,
+          1089
+        ],
+        [
+          322,
+          652
+        ]
+      ],
+      "fraud_amount_recall": 0.7238715067853615,
+      "estimated_loss": 25320.412,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 0.571,
+      "brier": null,
+      "review_rate": 0.07190601579906826,
+      "block_rate": 0.10441563702653434,
+      "approved_count": 8133,
+      "review_count": 710,
+      "blocked_count": 1031,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.235,
+        "block": 0.355
+      },
+      "validation_cost": 24933.478,
+      "validation_pr_auc": 0.4469631280078091,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.1591375770020534,
+          "validation_threshold": 0.625,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.1591375770020534,
+          "test_fpr_at_validation_threshold": 0.00044943820224719103
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.32340862422997946,
+          "validation_threshold": 0.365,
+          "validation_fpr": 0.009684684684684685,
+          "test_recall_at_validation_threshold": 0.32340862422997946,
+          "test_fpr_at_validation_threshold": 0.008089887640449439
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.32340862422997946,
+          "validation_threshold": 0.365,
+          "validation_fpr": 0.009684684684684685,
+          "test_recall_at_validation_threshold": 0.32340862422997946,
+          "test_fpr_at_validation_threshold": 0.008089887640449439
+        }
+      ]
+    },
+    "logistic": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.3827349121466769,
+      "recall": 0.5143737166324436,
+      "f1": 0.43889618922470436,
+      "pr_auc": 0.4791327266684556,
+      "roc_auc": 0.8073825069792123,
+      "false_positive_rate": 0.09078651685393259,
+      "false_negative_rate": 0.4856262833675565,
+      "confusion_matrix": [
+        [
+          8092,
+          808
+        ],
+        [
+          473,
+          501
+        ]
+      ],
+      "fraud_amount_recall": 0.5125885570889127,
+      "estimated_loss": 26037.99,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 0.92,
+      "review_k": 50,
+      "inference_ms": 2.1532999999999998,
+      "brier": 0.06780201732051439,
+      "review_rate": 0.08122341502937007,
+      "block_rate": 0.05134697184525015,
+      "approved_count": 8565,
+      "review_count": 802,
+      "blocked_count": 507,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.23712282757113956,
+        "block": 0.41942158482316433
+      },
+      "validation_cost": 23456.829999999994,
+      "validation_pr_auc": 0.47774918298719343,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.09240246406570841,
+          "validation_threshold": 0.858284204066421,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.07084188911704312,
+          "test_fpr_at_validation_threshold": 0.0007865168539325843
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.25667351129363447,
+          "validation_threshold": 0.5500425969717656,
+          "validation_fpr": 0.00990990990990991,
+          "test_recall_at_validation_threshold": 0.2546201232032854,
+          "test_fpr_at_validation_threshold": 0.009775280898876405
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.43018480492813144,
+          "validation_threshold": 0.307223856850308,
+          "validation_fpr": 0.05,
+          "test_recall_at_validation_threshold": 0.45071868583162217,
+          "test_fpr_at_validation_threshold": 0.05707865168539326
+        }
+      ]
+    },
+    "random_forest": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.5426929392446633,
+      "recall": 0.6786447638603696,
+      "f1": 0.6031021897810219,
+      "pr_auc": 0.7455647355249859,
+      "roc_auc": 0.9053945273746626,
+      "false_positive_rate": 0.06258426966292135,
+      "false_negative_rate": 0.3213552361396304,
+      "confusion_matrix": [
+        [
+          8343,
+          557
+        ],
+        [
+          313,
+          661
+        ]
+      ],
+      "fraud_amount_recall": 0.6073152665187312,
+      "estimated_loss": 19306.260000000002,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 7.56935,
+      "brier": 0.04215791246961402,
+      "review_rate": 0.05134697184525015,
+      "block_rate": 0.0720072918776585,
+      "approved_count": 8656,
+      "review_count": 507,
+      "blocked_count": 711,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.16705735425142534,
+        "block": 0.26729183734839757
+      },
+      "validation_cost": 17964.789999999994,
+      "validation_pr_auc": 0.7387157358788904,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.45790554414784396,
+          "validation_threshold": 0.8447107824842466,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.43121149897330596,
+          "test_fpr_at_validation_threshold": 0.00022471910112359551
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.5944558521560575,
+          "validation_threshold": 0.34752629458228523,
+          "validation_fpr": 0.00990990990990991,
+          "test_recall_at_validation_threshold": 0.5852156057494866,
+          "test_fpr_at_validation_threshold": 0.008876404494382022
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.6591375770020534,
+          "validation_threshold": 0.1798273864240311,
+          "validation_fpr": 0.05,
+          "test_recall_at_validation_threshold": 0.6591375770020534,
+          "test_fpr_at_validation_threshold": 0.05134831460674157
+        }
+      ]
+    },
+    "xgboost": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.5387755102040817,
+      "recall": 0.6776180698151951,
+      "f1": 0.6002728512960437,
+      "pr_auc": 0.745609482300265,
+      "roc_auc": 0.9067003899130194,
+      "false_positive_rate": 0.06348314606741573,
+      "false_negative_rate": 0.32238193018480493,
+      "confusion_matrix": [
+        [
+          8335,
+          565
+        ],
+        [
+          314,
+          660
+        ]
+      ],
+      "fraud_amount_recall": 0.6344015718858664,
+      "estimated_loss": 18771.692,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 3.3876999999999997,
+      "brier": 0.04221001048924857,
+      "review_rate": 0.07302005266356086,
+      "block_rate": 0.05104314360947944,
+      "approved_count": 8649,
+      "review_count": 721,
+      "blocked_count": 504,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.17008644930489936,
+        "block": 0.7625765816641554
+      },
+      "validation_cost": 17604.103999999992,
+      "validation_pr_auc": 0.7315262743867355,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.46303901437371664,
+          "validation_threshold": 0.8520347958387503,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.45585215605749485,
+          "test_fpr_at_validation_threshold": 0.0006741573033707865
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.5913757700205339,
+          "validation_threshold": 0.41636086626845964,
+          "validation_fpr": 0.00990990990990991,
+          "test_recall_at_validation_threshold": 0.5872689938398358,
+          "test_fpr_at_validation_threshold": 0.009325842696629214
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.6560574948665298,
+          "validation_threshold": 0.19012149691268976,
+          "validation_fpr": 0.05,
+          "test_recall_at_validation_threshold": 0.6581108829568788,
+          "test_fpr_at_validation_threshold": 0.05101123595505618
+        }
+      ]
+    },
+    "lightgbm": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.5174772036474165,
+      "recall": 0.6991786447638604,
+      "f1": 0.5947598253275109,
+      "pr_auc": 0.749937950181623,
+      "roc_auc": 0.9080781787139792,
+      "false_positive_rate": 0.07134831460674157,
+      "false_negative_rate": 0.3008213552361396,
+      "confusion_matrix": [
+        [
+          8265,
+          635
+        ],
+        [
+          293,
+          681
+        ]
+      ],
+      "fraud_amount_recall": 0.669032740357613,
+      "estimated_loss": 17333.226,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 2.08055,
+      "brier": 0.04169492923177293,
+      "review_rate": 0.08183107150091148,
+      "block_rate": 0.05144824792384039,
+      "approved_count": 8558,
+      "review_count": 808,
+      "blocked_count": 508,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.1633356839989197,
+        "block": 0.7357020922060744
+      },
+      "validation_cost": 17594.263999999996,
+      "validation_pr_auc": 0.7319670313698599,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.459958932238193,
+          "validation_threshold": 0.8707709877320471,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.4548254620123203,
+          "test_fpr_at_validation_threshold": 0.0006741573033707865
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.5882956878850103,
+          "validation_threshold": 0.3256330471062536,
+          "validation_fpr": 0.00990990990990991,
+          "test_recall_at_validation_threshold": 0.5965092402464066,
+          "test_fpr_at_validation_threshold": 0.012584269662921348
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.6724845995893224,
+          "validation_threshold": 0.18410277880351447,
+          "validation_fpr": 0.05,
+          "test_recall_at_validation_threshold": 0.6765913757700205,
+          "test_fpr_at_validation_threshold": 0.05235955056179775
+        }
+      ]
+    },
+    "isolation_forest": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.39621152328334647,
+      "recall": 0.5154004106776181,
+      "f1": 0.44801427933958055,
+      "pr_auc": 0.42964999640040896,
+      "roc_auc": 0.8176963984957202,
+      "false_positive_rate": 0.08595505617977528,
+      "false_negative_rate": 0.48459958932238195,
+      "confusion_matrix": [
+        [
+          8135,
+          765
+        ],
+        [
+          472,
+          502
+        ]
+      ],
+      "fraud_amount_recall": 0.6192763978963448,
+      "estimated_loss": 22820.46,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 0.78,
+      "review_k": 50,
+      "inference_ms": 8.27095,
+      "brier": 0.0715563093843063,
+      "review_rate": 0.07403281344946323,
+      "block_rate": 0.05428397812436703,
+      "approved_count": 8607,
+      "review_count": 731,
+      "blocked_count": 536,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.24958727717672022,
+        "block": 0.3701226216090449
+      },
+      "validation_cost": 21033.043999999994,
+      "validation_pr_auc": 0.41495039229577063,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.029774127310061602,
+          "validation_threshold": 0.6436800547418176,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.044147843942505136,
+          "test_fpr_at_validation_threshold": 0.0012359550561797752
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.1868583162217659,
+          "validation_threshold": 0.46314151722372104,
+          "validation_fpr": 0.00990990990990991,
+          "test_recall_at_validation_threshold": 0.19096509240246407,
+          "test_fpr_at_validation_threshold": 0.010449438202247191
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.3973305954825462,
+          "validation_threshold": 0.302530240361426,
+          "validation_fpr": 0.05,
+          "test_recall_at_validation_threshold": 0.4127310061601643,
+          "test_fpr_at_validation_threshold": 0.05595505617977528
+        }
+      ]
+    },
+    "transformer": {
+      "n": 9874,
+      "positives": 974,
+      "precision": 0.47046560111188324,
+      "recall": 0.6950718685831622,
+      "f1": 0.5611272275176129,
+      "pr_auc": 0.7101743861934275,
+      "roc_auc": 0.8952182590037607,
+      "false_positive_rate": 0.08561797752808989,
+      "false_negative_rate": 0.3049281314168378,
+      "confusion_matrix": [
+        [
+          8138,
+          762
+        ],
+        [
+          297,
+          677
+        ]
+      ],
+      "fraud_amount_recall": 0.6204296323487515,
+      "estimated_loss": 21166.85,
+      "estimated_proxy_cost": null,
+      "precision_at_k": 1.0,
+      "review_k": 50,
+      "inference_ms": 0.48919999999999997,
+      "brier": 0.04726303414166085,
+      "review_rate": 0.07241239619201945,
+      "block_rate": 0.07332388089933158,
+      "approved_count": 8435,
+      "review_count": 715,
+      "blocked_count": 724,
+      "approve_all_cost": 38084.19,
+      "thresholds": {
+        "review": 0.17231055943994836,
+        "block": 0.3405667782405297
+      },
+      "validation_cost": 20299.505999999987,
+      "validation_pr_auc": 0.7038255772687285,
+      "fixed_fpr_recall": [
+        {
+          "target_fpr": 0.001,
+          "test_roc_recall_at_target_fpr": 0.3398357289527721,
+          "validation_threshold": 0.873047577629166,
+          "validation_fpr": 0.0009009009009009009,
+          "test_recall_at_validation_threshold": 0.3295687885010267,
+          "test_fpr_at_validation_threshold": 0.0006741573033707865
+        },
+        {
+          "target_fpr": 0.01,
+          "test_roc_recall_at_target_fpr": 0.5359342915811088,
+          "validation_threshold": 0.49500919614066163,
+          "validation_fpr": 0.00990990990990991,
+          "test_recall_at_validation_threshold": 0.5092402464065708,
+          "test_fpr_at_validation_threshold": 0.00797752808988764
+        },
+        {
+          "target_fpr": 0.05,
+          "test_roc_recall_at_target_fpr": 0.6365503080082136,
+          "validation_threshold": 0.23736951062803513,
+          "validation_fpr": 0.05,
+          "test_recall_at_validation_threshold": 0.6365503080082136,
+          "test_fpr_at_validation_threshold": 0.05
+        }
+      ]
+    }
+  },
+  "ablations": [
+    {
+      "removed": "behavior",
+      "columns": [
+        "count_1m",
+        "count_5m",
+        "count_1h",
+        "count_24h",
+        "historical_mean_amount",
+        "amount_deviation",
+        "seconds_since_previous",
+        "unique_recipients_24h",
+        "failed_count_24h",
+        "merchant_interactions"
+      ],
+      "test_pr_auc": 0.5388422102797771,
+      "delta_pr_auc": -0.21109573990184594,
+      "estimated_loss": 29093.92
+    },
+    {
+      "removed": "device_geo",
+      "columns": [
+        "new_device",
+        "other_accounts_on_device",
+        "unusual_country",
+        "distance_km"
+      ],
+      "test_pr_auc": 0.6583128192245592,
+      "delta_pr_auc": -0.09162513095706382,
+      "estimated_loss": 20658.96
+    }
+  ],
+  "total_rows": 65829,
+  "total_positives": 6486,
+  "prevalence": 0.09852800437497151,
+  "parameters": {
+    "events": 100000,
+    "accounts": 140,
+    "fraud_rate": 0.065
+  },
+  "policy_diagnostics": {
+    "rules": {
+      "validation_cost_policy": {
+        "review": 0.235,
+        "block": 0.355,
+        "review_rate": 0.06764556962025317,
+        "block_rate": 0.11220253164556962,
+        "estimated_loss": 24933.478,
+        "flag_precision": 0.3716216216216216,
+        "flag_recall": 0.6633165829145728,
+        "flag_f1": 0.4763623240707326
+      },
+      "validation_f1_policy": {
+        "review": 0.28500000000000003,
+        "block": 0.355,
+        "review_rate": 0.014379746835443038,
+        "block_rate": 0.11220253164556962,
+        "estimated_loss": 30348.109999999993,
+        "flag_precision": 0.4408,
+        "flag_recall": 0.5537688442211055,
+        "flag_f1": 0.4908685968819599
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.45815722738799664,
+        "recall": 0.5564681724845996,
+        "f1": 0.5025498377375985,
+        "false_positive_rate": 0.07202247191011237,
+        "estimated_loss": 32618.532,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.015393963945716021,
+        "block_rate": 0.10441563702653434,
+        "confusion_matrix": [
+          [
+            8259,
+            641
+          ],
+          [
+            432,
+            542
+          ]
+        ]
+      }
+    },
+    "logistic": {
+      "validation_cost_policy": {
+        "review": 0.23712282757113956,
+        "block": 0.41942158482316433,
+        "review_rate": 0.0750379746835443,
+        "block_rate": 0.0500253164556962,
+        "estimated_loss": 23456.829999999994,
+        "flag_precision": 0.4040485829959514,
+        "flag_recall": 0.5015075376884423,
+        "flag_f1": 0.4475336322869955
+      },
+      "validation_f1_policy": {
+        "review": 0.33268270330649036,
+        "block": 0.6314054712341056,
+        "review_rate": 0.0500253164556962,
+        "block_rate": 0.0250126582278481,
+        "estimated_loss": 24576.46599999999,
+        "flag_precision": 0.5452091767881242,
+        "flag_recall": 0.40603015075376886,
+        "flag_f1": 0.46543778801843316
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.5037406483790524,
+        "recall": 0.41478439425051333,
+        "f1": 0.45495495495495497,
+        "false_positive_rate": 0.044719101123595506,
+        "estimated_loss": 29448.517999999996,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.0544865302815475,
+        "block_rate": 0.026736884747822563,
+        "confusion_matrix": [
+          [
+            8502,
+            398
+          ],
+          [
+            570,
+            404
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "validation_cost_policy": {
+        "review": 0.16705735425142534,
+        "block": 0.26729183734839757,
+        "review_rate": 0.0500253164556962,
+        "block_rate": 0.0750379746835443,
+        "estimated_loss": 17964.789999999994,
+        "flag_precision": 0.5522267206477732,
+        "flag_recall": 0.685427135678392,
+        "flag_f1": 0.611659192825112
+      },
+      "validation_f1_policy": {
+        "review": 0.26729183734839757,
+        "block": 0.26729183734839757,
+        "review_rate": 0.0,
+        "block_rate": 0.0750379746835443,
+        "estimated_loss": 19306.909999999985,
+        "flag_precision": 0.7921727395411606,
+        "flag_recall": 0.5899497487437186,
+        "flag_f1": 0.6762672811059908
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.8241912798874824,
+        "recall": 0.6016427104722792,
+        "f1": 0.6955489614243323,
+        "false_positive_rate": 0.014044943820224719,
+        "estimated_loss": 20105.980000000003,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.0,
+        "block_rate": 0.0720072918776585,
+        "confusion_matrix": [
+          [
+            8775,
+            125
+          ],
+          [
+            388,
+            586
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "validation_cost_policy": {
+        "review": 0.17008644930489936,
+        "block": 0.7625765816641554,
+        "review_rate": 0.0750379746835443,
+        "block_rate": 0.0500253164556962,
+        "estimated_loss": 17604.103999999992,
+        "flag_precision": 0.5384615384615384,
+        "flag_recall": 0.6683417085427136,
+        "flag_f1": 0.5964125560538116
+      },
+      "validation_f1_policy": {
+        "review": 0.2986628129576167,
+        "block": 0.7625765816641554,
+        "review_rate": 0.0250126582278481,
+        "block_rate": 0.0500253164556962,
+        "estimated_loss": 19453.519999999993,
+        "flag_precision": 0.7948717948717948,
+        "flag_recall": 0.5919597989949749,
+        "flag_f1": 0.6785714285714286
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.7973509933774835,
+        "recall": 0.6180698151950719,
+        "f1": 0.6963562753036437,
+        "false_positive_rate": 0.017191011235955057,
+        "estimated_loss": 19893.3,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.025420295726149483,
+        "block_rate": 0.05104314360947944,
+        "confusion_matrix": [
+          [
+            8747,
+            153
+          ],
+          [
+            372,
+            602
+          ]
+        ]
+      }
+    },
+    "lightgbm": {
+      "validation_cost_policy": {
+        "review": 0.1633356839989197,
+        "block": 0.7357020922060744,
+        "review_rate": 0.0750379746835443,
+        "block_rate": 0.0500253164556962,
+        "estimated_loss": 17594.263999999996,
+        "flag_precision": 0.5360323886639676,
+        "flag_recall": 0.6653266331658292,
+        "flag_f1": 0.5937219730941704
+      },
+      "validation_f1_policy": {
+        "review": 0.26219288501191435,
+        "block": 0.7357020922060744,
+        "review_rate": 0.0250126582278481,
+        "block_rate": 0.0500253164556962,
+        "estimated_loss": 18739.94399999999,
+        "flag_precision": 0.7894736842105263,
+        "flag_recall": 0.5879396984924623,
+        "flag_f1": 0.673963133640553
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.7584905660377359,
+        "recall": 0.6190965092402464,
+        "f1": 0.6817410966647823,
+        "false_positive_rate": 0.021573033707865168,
+        "estimated_loss": 18995.298,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.029066234555398016,
+        "block_rate": 0.05144824792384039,
+        "confusion_matrix": [
+          [
+            8708,
+            192
+          ],
+          [
+            371,
+            603
+          ]
+        ]
+      }
+    },
+    "isolation_forest": {
+      "validation_cost_policy": {
+        "review": 0.24958727717672022,
+        "block": 0.3701226216090449,
+        "review_rate": 0.0750379746835443,
+        "block_rate": 0.0500253164556962,
+        "estimated_loss": 21033.043999999994,
+        "flag_precision": 0.39433198380566803,
+        "flag_recall": 0.4894472361809045,
+        "flag_f1": 0.4367713004484305
+      },
+      "validation_f1_policy": {
+        "review": 0.21818583097246946,
+        "block": 0.31747324904972685,
+        "review_rate": 0.0750379746835443,
+        "block_rate": 0.0750379746835443,
+        "estimated_loss": 21855.825999999994,
+        "flag_precision": 0.3650472334682861,
+        "flag_recall": 0.5437185929648242,
+        "flag_f1": 0.43681873233750507
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.364177131526768,
+        "recall": 0.5657084188911704,
+        "f1": 0.44310414153598715,
+        "false_positive_rate": 0.10808988764044944,
+        "estimated_loss": 24412.414,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.07089325501316589,
+        "block_rate": 0.08233745189386267,
+        "confusion_matrix": [
+          [
+            7938,
+            962
+          ],
+          [
+            423,
+            551
+          ]
+        ]
+      }
+    },
+    "transformer": {
+      "validation_cost_policy": {
+        "review": 0.17231055943994836,
+        "block": 0.3405667782405297,
+        "review_rate": 0.0750379746835443,
+        "block_rate": 0.0750379746835443,
+        "estimated_loss": 20299.505999999987,
+        "flag_precision": 0.45951417004048584,
+        "flag_recall": 0.6844221105527638,
+        "flag_f1": 0.5498587000403714
+      },
+      "validation_f1_policy": {
+        "review": 0.3405667782405297,
+        "block": 0.3405667782405297,
+        "review_rate": 0.0,
+        "block_rate": 0.0750379746835443,
+        "estimated_loss": 21717.88999999998,
+        "flag_precision": 0.7584345479082322,
+        "flag_recall": 0.5648241206030151,
+        "flag_f1": 0.6474654377880185
+      },
+      "test_at_validation_f1_policy": {
+        "precision": 0.7582872928176796,
+        "recall": 0.5636550308008214,
+        "f1": 0.6466431095406361,
+        "false_positive_rate": 0.019662921348314606,
+        "estimated_loss": 24686.73,
+        "estimated_proxy_cost": null,
+        "review_rate": 0.0,
+        "block_rate": 0.07332388089933158,
+        "confusion_matrix": [
+          [
+            8725,
+            175
+          ],
+          [
+            425,
+            549
+          ]
+        ]
+      }
+    }
+  },
+  "split": {
+    "train": {
+      "n": 36206,
+      "positives": 3536,
+      "first_time": 1704068306.0,
+      "last_time": 1727186214.0
+    },
+    "calibration": {
+      "n": 9874,
+      "positives": 981,
+      "first_time": 1727186858.0,
+      "last_time": 1733485551.0
+    },
+    "policy_validation": {
+      "n": 9875,
+      "positives": 995,
+      "first_time": 1733486261.0,
+      "last_time": 1739898044.0
+    },
+    "test": {
+      "n": 9874,
+      "positives": 974,
+      "first_time": 1739900222.0,
+      "last_time": 1746228311.0
+    }
+  }
+}

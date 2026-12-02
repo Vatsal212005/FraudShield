@@ -1,0 +1,46 @@
+{
+  "ablations": [
+    {
+      "removed": "behavior",
+      "columns": [
+        "count_1m",
+        "count_5m",
+        "count_1h",
+        "count_24h",
+        "historical_mean_amount",
+        "amount_deviation",
+        "seconds_since_previous",
+        "unique_recipients_24h",
+        "failed_count_24h",
+        "merchant_interactions"
+      ],
+      "test_pr_auc": 0.7206595138637011,
+      "delta_pr_auc": -0.08662416895724667,
+      "estimated_loss": 14319.364000000001
+    },
+    {
+      "removed": "device_geo",
+      "columns": [
+        "new_device",
+        "other_accounts_on_device",
+        "unusual_country",
+        "distance_km"
+      ],
+      "test_pr_auc": 0.3551098231357755,
+      "delta_pr_auc": -0.45217385968517226,
+      "estimated_loss": 23809.734
+    },
+    {
+      "removed": "wallet_graph",
+      "columns": [
+        "wallet_frequency_24h",
+        "wallet_degree",
+        "wallet_clustering",
+        "illicit_neighbor_share"
+      ],
+      "test_pr_auc": 0.7697905544297092,
+      "delta_pr_auc": -0.03749312839123853,
+      "estimated_loss": 11623.52
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+,model_importance
+current_send_count,0.7068783960837114
+current_receive_count,2.5697086823104076
+prior_send_count,0.0
+prior_receive_count,0.0
+prior_tx_degree,0.0
+current_tx_degree,7.117376989161491
+current_coactor_count,25.389186737556734
+send_share,6.638775521709201
+receive_share,10.467216531386645
+coactors_per_tx,32.72835584179088
+role_overlap,0.19532619168510582
+activity_shift,14.187175108315836
