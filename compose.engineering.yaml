@@ -1,0 +1,89 @@
+services:
+  backend:
+    environment:
+      FRAUDSHIELD_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  broker:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.3.1
+    profiles: ["stream", "full"]
+    command:
+      - redpanda
+      - start
+      - --mode
+      - dev-container
+      - --smp
+      - "1"
+      - --memory
+      - 512M
+      - --kafka-addr
+      - internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - internal://broker:9092,external://127.0.0.1:19092
+      - --set
+      - redpanda.transaction_coordinator_replication=1
+    cpus: 1
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:19092:19092"
+    volumes:
+      - broker-data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info", "-X", "brokers=127.0.0.1:9092"]
+      interval: 4s
+      timeout: 3s
+      retries: 25
+
+  scoring-consumer:
+    profiles: ["full"]
+    build:
+      context: .
+      args:
+        WITH_STREAM: "1"
+    command: ["python", "-m", "fraudshield.streaming", "consume"]
+    cpus: 1
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      FRAUDSHIELD_DATABASE_URL: postgresql+psycopg://fraudshield:${FRAUDSHIELD_POSTGRES_PASSWORD:-fraudshield-local}@postgres:5432/fraudshield
+      FRAUDSHIELD_REDIS_URL: redis://redis:6379/0
+      FRAUDSHIELD_KAFKA_BOOTSTRAP: broker:9092
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+
+  monitoring:
+    profiles: ["full"]
+    image: fraudshield/backend:local
+    command: ["python", "-m", "fraudshield.monitoring", "--interval", "300"]
+    cpus: 1
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      FRAUDSHIELD_DATABASE_URL: postgresql+psycopg://fraudshield:${FRAUDSHIELD_POSTGRES_PASSWORD:-fraudshield-local}@postgres:5432/fraudshield
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./data:/app/data
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  spark:
+    profiles: ["spark"]
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    command: ["python", "-m", "fraudshield.spark_features", "--output", "data/ops/spark", "--rows", "10000"]
+    cpus: 1
+    mem_limit: 2g
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  broker-data:

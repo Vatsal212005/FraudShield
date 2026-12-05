@@ -1,0 +1,110 @@
+x-backend-image: &backend-image
+  image: fraudshield/backend:local
+  build: .
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fraudshield
+      POSTGRES_USER: fraudshield
+      POSTGRES_PASSWORD: ${FRAUDSHIELD_POSTGRES_PASSWORD:-fraudshield-local}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fraudshield -d fraudshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["cache", "full"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  mlflow:
+    <<: *backend-image
+    profiles: ["tracking", "train", "full"]
+    init: true
+    stop_grace_period: 45s
+    working_dir: /tracking
+    environment:
+      TINI_KILL_PROCESS_GROUP: "1"
+    command: >-
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////tracking/mlflow.db
+      --artifacts-destination /tracking/artifacts
+      --allowed-hosts localhost:*,127.0.0.1:*,mlflow:5000
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlflow-data:/tracking
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  backend:
+    <<: *backend-image
+    command: >-
+      sh -c 'python -m alembic upgrade head &&
+      exec python -m uvicorn fraudshield.api:app --host 0.0.0.0 --port 8000 --no-access-log'
+    environment:
+      FRAUDSHIELD_DATABASE_URL: postgresql+psycopg://fraudshield:${FRAUDSHIELD_POSTGRES_PASSWORD:-fraudshield-local}@postgres:5432/fraudshield
+      FRAUDSHIELD_REDIS_URL: ${FRAUDSHIELD_REDIS_URL:-}
+      FRAUDSHIELD_REQUIRE_AUTH: ${FRAUDSHIELD_REQUIRE_AUTH:-0}
+      FRAUDSHIELD_OPERATOR_KEY: ${FRAUDSHIELD_OPERATOR_KEY:-}
+      FRAUDSHIELD_ADMIN_KEY: ${FRAUDSHIELD_ADMIN_KEY:-}
+      FRAUDSHIELD_CORS_ORIGINS: ${FRAUDSHIELD_CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./reports:/app/reports:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  trainer:
+    <<: *backend-image
+    profiles: ["train"]
+    command: ["python", "-m", "fraudshield.training"]
+    environment:
+      FRAUDSHIELD_MLFLOW_URI: http://mlflow:5000
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["console", "lightweight", "full"]
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+      FRAUDSHIELD_OPERATOR_KEY: ${FRAUDSHIELD_OPERATOR_KEY:-}
+      FRAUDSHIELD_ADMIN_KEY: ${FRAUDSHIELD_ADMIN_KEY:-}
+      FRAUDSHIELD_SESSION_SECRET: ${FRAUDSHIELD_SESSION_SECRET:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  mlflow-data:
