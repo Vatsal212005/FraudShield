@@ -563,8 +563,3 @@ FraudShield/
 | [Security](SECURITY.md) | Controls, dependency findings and operational gates |
 | [References](docs/REFERENCES.md) | Dataset terms and research attribution |
 
-## License and provenance
-
-Original project source is available under the [MIT License](LICENSE). Third-party datasets, code and dependencies retain their respective terms; the source license does not authorize redistribution of restricted data. The repository ships aggregate evaluation reports and reproducible code rather than raw datasets or private model storage.
-
-The initial commit history was reconstructed retrospectively to represent the logical sequence of implementation milestones. Assigned dates are not independently verified dates of original development. Final audit and publication activities retain their actual dates. See [Git history provenance](GIT_HISTORY.md) for details.
