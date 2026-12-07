@@ -36,6 +36,8 @@ Protected browser tests exercised authentication, authorization, real transactio
 
 The pre-publication audit reran both suites after upgrading the Python security-sensitive packages. A fresh source export installed the locked dependencies, built the console, scored a 540-event replay using generated fixtures, and served the temporal benchmark through the frontend proxy. The two existing serving models produced identical probabilities on 80 saved reference rows each before and after the upgrades. An MLflow migration rehearsal preserved 223 runs across 19 experiments on a database copy. The original MLflow database checksum was unchanged.
 
+The hosted CI remediation run passed all five jobs. Ruff 0.17.6 checked the backend, scripts, tests, and migrations. Pytest passed all 40 tests, and Chrome passed all seven workflows, including sign-out and rejection of subsequent protected requests. The frontend build, backend and frontend image builds, and supply-chain checks also passed. [Hosted CI run](https://github.com/Vatsal212005/FraudShield/actions/runs/47748407407)
+
 ## Project structure
 
 | Directory | Purpose |
@@ -45,12 +47,12 @@ The pre-publication audit reran both suites after upgrading the Python security-
 | `migrations/` | Schema and additive query indexes |
 | `reports/reference/` | Published model evidence and visuals |
 | `scripts/` | Local launchers, fixtures, benchmark renderer, and engineering verification |
-| `.github/workflows/` | CI definitions, without a hosted run |
+| `.github/workflows/` | Hosted backend, frontend, browser integration, image build, and supply-chain checks |
 | `data/ops/` | Local ignored logs, temporary databases and measured benchmark evidence |
 
 ## Deployment and remaining checks
 
-Follow [Deployment](DEPLOYMENT.md) for the lightweight console and optional engineering profiles. The documented production launcher was verified using the saved local replay. An earlier Compose check verified PostgreSQL integration. The new full Compose runtime and image builds were outside this laptop run's memory budget. Spark used WSL2 to avoid the Windows Hadoop NativeIO dependency, and broker integration ran on standalone Apache Kafka. The Redpanda container and hosted CI remain unverified.
+Follow [Deployment](DEPLOYMENT.md) for the lightweight console and optional engineering profiles. The documented production launcher was verified using the saved local replay. An earlier Compose check verified PostgreSQL integration. Hosted CI builds the backend and frontend images. The full Compose runtime and Redpanda container runtime remain unverified. Spark used WSL2 to avoid the Windows Hadoop NativeIO dependency, and broker integration ran on standalone Apache Kafka.
 
 The local demo is ready for use. The source export passed the local readiness audit. Original source is available under the MIT License, with upstream restrictions and notices documented separately. Public deployment requires verification in the intended environment and continued dependency scanning. Use protected startup, trusted artifacts, mature labels, a durable database, and audited release roles for a shared instance. [License](LICENSE) · [Third-party terms](docs/REFERENCES.md)
 
