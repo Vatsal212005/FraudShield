@@ -54,9 +54,9 @@ The hosted CI remediation run passed all five jobs. Ruff 0.17.6 checked the back
 
 Follow [Deployment](DEPLOYMENT.md) for the lightweight console and optional engineering profiles. The documented production launcher was verified using the saved local replay. An earlier Compose check verified PostgreSQL integration. Hosted CI builds the backend and frontend images. The full Compose runtime and Redpanda container runtime remain unverified. Spark used WSL2 to avoid the Windows Hadoop NativeIO dependency, and broker integration ran on standalone Apache Kafka.
 
-The local demo is ready for use. The source export passed the local readiness audit. Original source is available under the MIT License, with upstream restrictions and notices documented separately. Public deployment requires verification in the intended environment and continued dependency scanning. Use protected startup, trusted artifacts, mature labels, a durable database, and audited release roles for a shared instance. [License](LICENSE) · [Third-party terms](docs/REFERENCES.md)
+The local demo is ready for use. The source export passed the local readiness audit. Original source is available under the MIT License, with upstream restrictions and notices documented separately. Public deployment requires verification in the intended environment and continued dependency scanning. Use protected startup, trusted artifacts, mature labels, a durable database, and audited release roles for a shared instance. [License](../LICENSE) · [Third-party terms](REFERENCES.md)
 
-See [Security](SECURITY.md) for publication and deployment gates and [the model card](MODEL_CARD.md) for outcome and ethical limits.
+See [Security](../SECURITY.md) for publication and deployment gates and [the model card](MODEL_CARD.md) for outcome and ethical limits.
 
 ## Relevance to fraud ML engineering
 

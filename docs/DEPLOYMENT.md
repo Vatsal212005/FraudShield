@@ -20,9 +20,9 @@ npm --prefix frontend run build
 pwsh -File scripts/start_console.ps1 -Demo -Production -Python (Get-Command python).Source
 ```
 
-The launcher uses one worker, an isolated SQLite file and no Docker services. The [API contract](docs/API.md) covers evaluation and connection settings. Use `-BackendPort` and `-FrontendPort` for an isolated parallel demo only when there is sufficient memory.
+The launcher uses one worker, an isolated SQLite file and no Docker services. The [API contract](API.md) covers evaluation and connection settings. Use `-BackendPort` and `-FrontendPort` for an isolated parallel demo only when there is sufficient memory.
 
-For the full backend suite, install `requirements-research.txt`, `requirements-graph.txt` and `requirements-stream.txt`, then install `requirements-torch.txt` using the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/). Run `python -m pip check` and `python -m pytest -q`. Install `requirements-dev.txt` and run `python -m ruff check fraudshield scripts tests migrations` to use the same pinned Ruff as CI. The Chrome test reads role keys, a scored replay ID and the frontend URL from environment variables. The [integration job](.github/workflows/engineering.yml) gives the complete seeded fixture and startup sequence.
+For the full backend suite, install `requirements/research.txt`, `requirements/graph.txt` and `requirements/stream.txt`, then install `requirements/torch.txt` using the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/). Run `python -m pip check` and `python -m pytest -q`. Install `requirements/dev.txt` and run `python -m ruff check fraudshield scripts tests migrations` to use the same pinned Ruff as CI. The Chrome test reads role keys, a scored replay ID and the frontend URL from environment variables. The [integration job](../.github/workflows/engineering.yml) gives the complete seeded fixture and startup sequence.
 
 ## Docker Compose
 
@@ -33,7 +33,7 @@ For the full backend suite, install `requirements-research.txt`, `requirements-g
 python -m fraudshield.resources
 docker compose -f compose.yaml -f compose.engineering.yaml --profile full config --quiet
 docker compose -f compose.yaml -f compose.engineering.yaml up -d --wait broker
-python -m pip install -r requirements-stream.txt
+python -m pip install -r requirements/stream.txt
 python -m fraudshield.streaming topics
 python -m fraudshield.streaming produce --events 100 --stream async-demo-43 --duplicate
 python -m fraudshield.streaming consume --max-messages 101 --idle-timeout 15
@@ -43,13 +43,13 @@ docker compose -f compose.yaml -f compose.engineering.yaml stop broker
 
 Port 19092 is host loopback. The Docker-internal listener is `broker:9092`. For a remote broker replace the development listener with TLS/SASL settings and a dedicated ACL. Stop services between checks. Existing named volumes are reused. Avoid `down -v` when preserving data.
 
-Install JVM 17+ and `requirements-spark.txt` for local Spark, or use the separate Spark Docker image. The verified WSL2 run used Temurin 21, Python 3.12, a 640 MiB driver, two shuffle partitions and `local[1]`. The driver and workers should use the same compatible Linux Python environment. The command writes `spark-benchmark.json`.
+Install JVM 17+ and `requirements/spark.txt` for local Spark, or use the separate Spark Docker image. The verified WSL2 run used Temurin 21, Python 3.12, a 640 MiB driver, two shuffle partitions and `local[1]`. The driver and workers should use the same compatible Linux Python environment. The command writes `spark-benchmark.json`.
 
 On Linux or WSL, install from a fresh Linux Python environment before launching the JVM. Windows Hadoop may require unavailable native libraries for Parquet I/O.
 
 ```sh
 python -m fraudshield.resources
-python -m pip install -r requirements-spark.txt numpy==2.3.4 pyarrow==23.0.1 psutil==7.2.2 pydantic==2.11.7 networkx==3.5 sqlalchemy==2.0.44
+python -m pip install -r requirements/spark.txt numpy==2.3.4 pyarrow==23.0.1 psutil==7.2.2 pydantic==2.11.7 networkx==3.5 sqlalchemy==2.0.44
 SPARK_LOCAL_IP=127.0.0.1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m fraudshield.spark_features --output data/ops/spark-local --rows 3000 --seed 43 --master 'local[1]' --driver-memory 640m --partitions 2
 ```
 
@@ -72,7 +72,7 @@ Use a fresh isolated database and one Uvicorn worker. Initialize it with `python
 ```powershell
 $env:FRAUDSHIELD_LOAD_EVENTS = '400'
 $env:FRAUDSHIELD_LOAD_OUTPUT = 'data/ops/locust-fresh.json'
-python -m pip install -r requirements-ops.txt
+python -m pip install -r requirements/ops.txt
 python -m locust -f scripts/locustfile.py --headless --users 1 --spawn-rate 1 --run-time 18s --host http://127.0.0.1:8977
 ```
 

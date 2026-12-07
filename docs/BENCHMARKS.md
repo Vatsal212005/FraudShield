@@ -6,15 +6,15 @@ Measured results are grouped by assessment protocol. AP means step-wise Average 
 
 | Dataset | Protocol | Estimator | Dataset rows | Holdout rows | Holdout prevalence | AP | ROC-AUC | F1 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| [Synthetic debit card](reports/reference/synthetic_payment/metrics.json) | Synthetic | lightgbm | 65,829 | 9,874 | 9.86% | 0.7499 | 0.9081 | 0.5948 |
-| [Synthetic crypto](reports/reference/synthetic_crypto/metrics.json) | Synthetic | random forest | 34,171 | 5,126 | 14.40% | 0.8073 | 0.9055 | 0.6642 |
-| [IEEE-CIS](reports/reference/ieee/metrics.json) | Leakage-controlled temporal | weighted ensemble | 590,540 | 88,581 | 3.48% | 0.3221 | 0.8712 | 0.3633 |
-| [IEEE-CIS](reports/reference/ieee/metrics.json) | Published reference | lightgbm | 590,540 | 147,635 | 3.45% | 0.5621 | 0.9174 | 0.5379 |
-| [Fraud Detection Handbook](reports/reference/handbook/metrics.json) | Leakage-controlled temporal | weighted ensemble | 1,754,155 | 263,123 | 0.89% | 0.4345 | 0.7345 | 0.5236 |
-| [Fraud Detection Handbook](reports/reference/handbook/metrics.json) | Published reference | xgboost | 1,754,155 | 67,080 | 0.85% | 0.6942 | 0.9049 | 0.6827 |
-| [Elliptic transactions](reports/reference/elliptic_tx/metrics.json) | Leakage-controlled temporal | weighted ensemble | 46,564 | 16,670 | 6.50% | 0.6133 | 0.9021 | 0.3478 |
-| [Elliptic transactions](reports/reference/elliptic_tx/metrics.json) | Published reference | xgboost | 46,564 | 16,670 | 6.50% | 0.7959 | 0.9338 | 0.7830 |
-| [Elliptic wallets](reports/reference/elliptic_wallet/metrics.json) | Temporal wallets | catboost | 265,354 | 39,219 | 5.16% | 0.0931 | 0.5888 | 0.1106 |
+| [Synthetic debit card](../reports/reference/synthetic_payment/metrics.json) | Synthetic | lightgbm | 65,829 | 9,874 | 9.86% | 0.7499 | 0.9081 | 0.5948 |
+| [Synthetic crypto](../reports/reference/synthetic_crypto/metrics.json) | Synthetic | random forest | 34,171 | 5,126 | 14.40% | 0.8073 | 0.9055 | 0.6642 |
+| [IEEE-CIS](../reports/reference/ieee/metrics.json) | Leakage-controlled temporal | weighted ensemble | 590,540 | 88,581 | 3.48% | 0.3221 | 0.8712 | 0.3633 |
+| [IEEE-CIS](../reports/reference/ieee/metrics.json) | Published reference | lightgbm | 590,540 | 147,635 | 3.45% | 0.5621 | 0.9174 | 0.5379 |
+| [Fraud Detection Handbook](../reports/reference/handbook/metrics.json) | Leakage-controlled temporal | weighted ensemble | 1,754,155 | 263,123 | 0.89% | 0.4345 | 0.7345 | 0.5236 |
+| [Fraud Detection Handbook](../reports/reference/handbook/metrics.json) | Published reference | xgboost | 1,754,155 | 67,080 | 0.85% | 0.6942 | 0.9049 | 0.6827 |
+| [Elliptic transactions](../reports/reference/elliptic_tx/metrics.json) | Leakage-controlled temporal | weighted ensemble | 46,564 | 16,670 | 6.50% | 0.6133 | 0.9021 | 0.3478 |
+| [Elliptic transactions](../reports/reference/elliptic_tx/metrics.json) | Published reference | xgboost | 46,564 | 16,670 | 6.50% | 0.7959 | 0.9338 | 0.7830 |
+| [Elliptic wallets](../reports/reference/elliptic_wallet/metrics.json) | Temporal wallets | catboost | 265,354 | 39,219 | 5.16% | 0.0931 | 0.5888 | 0.1106 |
 
 ## Synthetic baseline and challenger comparison
 
@@ -71,4 +71,4 @@ Example from the stored synthetic debit-card LightGBM validation grid. Cost assu
 
 These runs describe a single laptop with bounded workers and different timing scopes. Spark ran locally on WSL2. The HTTP and broker checks used separate SQLite databases.
 
-Machine-readable summaries omit local replay identifiers and file paths. [HTTP](docs/benchmarks/locust.json) · [Kafka](docs/benchmarks/kafka-benchmark.json) · [Spark](docs/benchmarks/spark-benchmark.json)
+Machine-readable summaries omit local replay identifiers and file paths. [HTTP](benchmarks/locust.json) · [Kafka](benchmarks/kafka-benchmark.json) · [Spark](benchmarks/spark-benchmark.json)

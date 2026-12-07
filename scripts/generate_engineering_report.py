@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from os.path import relpath
 from pathlib import Path
 
 NAMES = {
@@ -16,7 +17,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def report(root: Path, operations: Path) -> str:
+def report(root: Path, operations: Path, *, output_dir: Path = Path(".")) -> str:
     lines = [
         "# FraudShield benchmarks", "",
         (
@@ -30,6 +31,7 @@ def report(root: Path, operations: Path) -> str:
     reports = {}
     for key, label in NAMES.items():
         path = root / key / "metrics.json"
+        link = Path(relpath(path, start=output_dir)).as_posix()
         primary = load(path)
         reports[key] = primary
         for result in (primary, primary.get("reference_evaluation")):
@@ -39,7 +41,7 @@ def report(root: Path, operations: Path) -> str:
                 result.get("benchmark_protocol"), "Synthetic" if key.startswith("synthetic") else "Temporal wallets")
             name = result["selected"]
             metric = result["metrics"][name]
-            lines.append(f"| [{label}]({path.as_posix()}) | {protocol} | {name.replace('_',' ')} | {result['total_rows']:,} | "
+            lines.append(f"| [{label}]({link}) | {protocol} | {name.replace('_',' ')} | {result['total_rows']:,} | "
                          f"{metric['n']:,} | {metric['positives']/metric['n']:.2%} | "
                          f"{metric['pr_auc']:.4f} | {metric['roc_auc']:.4f} | {metric['f1']:.4f} |")
     lines += ["", "## Synthetic baseline and challenger comparison", "",
@@ -122,9 +124,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, default=Path("reports/reference"))
     parser.add_argument("--operations", type=Path, default=Path("data/ops"))
-    parser.add_argument("--output", type=Path, default=Path("BENCHMARKS.md"))
+    parser.add_argument("--output", type=Path, default=Path("docs/BENCHMARKS.md"))
     args = parser.parse_args()
-    args.output.write_text(report(args.reports, args.operations), encoding="utf-8")
+    args.output.write_text(report(args.reports, args.operations, output_dir=args.output.parent), encoding="utf-8")
 
 
 if __name__ == "__main__":

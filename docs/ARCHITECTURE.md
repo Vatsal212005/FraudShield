@@ -26,4 +26,4 @@ Redis stores bounded account snapshots and device account sets with a TTL. SQL v
 
 The serving manifest is the authority for loaded artifacts. MLflow stores experiment metadata, candidate tags and aliases. Promotion requires a matching incumbent, a passing completed run, a hash-verified artifact, and an explicit approval command. Restart serving to adopt the atomically switched manifest. Rollback reloads the preceding artifact recorded in the manifest history. Registry alias repair is an explicit reconciliation step.
 
-Monitoring separates feature drift from changes in predicted risk scores and computes label metrics only on observed outcomes. [Feature engineering](FEATURE_ENGINEERING.md), [deployment](DEPLOYMENT.md) and the [API contract](docs/API.md) contain the operational details.
+Monitoring separates feature drift from changes in predicted risk scores and computes label metrics only on observed outcomes. [Feature engineering](FEATURE_ENGINEERING.md), [deployment](DEPLOYMENT.md) and the [API contract](API.md) contain the operational details.

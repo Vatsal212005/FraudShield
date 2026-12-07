@@ -2,9 +2,11 @@
 !Dockerfile
 !Dockerfile.spark
 !requirements.lock
-!requirements-spark.txt
-!requirements-stream.txt
-!requirements-torch.txt
+!requirements/
+requirements/*
+!requirements/spark.txt
+!requirements/stream.txt
+!requirements/torch.txt
 !fraudshield/
 !fraudshield/**
 !migrations/

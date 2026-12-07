@@ -8,4 +8,4 @@
 | Elliptic++ transactions | 203,769 transactions, including 46,564 labeled transactions | Illicit activity is a separate target from debit-card fraud. Unknown labels can supply graph history. Opaque, bidirectional reference features are excluded from temporal scoring. |
 | Elliptic++ wallets | 265,354 labeled wallets in the reported assessment | Labels apply to wallet snapshots. Flagged relationships are risk indicators and do not establish intent. |
 
-The pipeline preserves source datasets and published bundles locally. Raw datasets, serving binaries, private logs and databases are excluded from source control. Follow [data sources and methodology references](docs/REFERENCES.md) and their licenses when obtaining data. [Benchmark tables](BENCHMARKS.md) contain holdout sizes, prevalence and metrics.
+The pipeline preserves source datasets and published bundles locally. Raw datasets, serving binaries, private logs and databases are excluded from source control. Follow [data sources and methodology references](REFERENCES.md) and their licenses when obtaining data. [Benchmark tables](BENCHMARKS.md) contain holdout sizes, prevalence and metrics.

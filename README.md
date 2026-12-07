@@ -40,7 +40,7 @@ The project addresses two related but distinct problems: identifying suspicious 
 - [Testing and CI](#testing-and-ci)
 - [Security and deployment boundaries](#security-and-deployment-boundaries)
 - [Repository structure and documentation](#repository-structure-and-documentation)
-- [License and provenance](#license-and-provenance)
+- [License](LICENSE)
 
 ## Problem and design objectives
 
@@ -153,7 +153,7 @@ An identical retry returns the original persisted decision. Reusing an ID with d
 
 The design deliberately prioritizes deterministic event ordering and recoverable writes over unrestricted concurrent throughput. The demonstrated local configuration uses one backend worker, particularly for in-process replay controls.
 
-For storage, cache consistency and release boundaries, see [Architecture](ARCHITECTURE.md).
+For storage, cache consistency and release boundaries, see [Architecture](docs/ARCHITECTURE.md).
 
 ## Technology stack
 
@@ -186,7 +186,7 @@ The two synthetic serving models use 100,000 seeded transactions in total. Synth
 
 IEEE-CIS identity attributes are anonymized and do not necessarily establish true customer identities or decision-time availability. The Handbook dataset represents a simulated transaction environment and explicitly models fraud confirmation delays. Elliptic labels describe illicit blockchain activity rather than chargeback or card-fraud outcomes. The temporal protocol excludes opaque bidirectional reference features that cannot be justified as available at the scoring timestamp.
 
-Raw data and trained binaries are not redistributed in the source repository. See [Dataset documentation](DATASET_DOCUMENTATION.md) and [References and upstream terms](docs/REFERENCES.md) for acquisition, methodology and licensing context.
+Raw data and trained binaries are not redistributed in the source repository. See [Dataset documentation](docs/DATASET_DOCUMENTATION.md) and [References and upstream terms](docs/REFERENCES.md) for acquisition, methodology and licensing context.
 
 ## Point-in-time feature engineering
 
@@ -226,7 +226,7 @@ Offline Python features process ordered timestamp groups. Online SQL queries res
 
 The Spark implementation independently calculates nine temporal fields with numeric microsecond range windows. Its parity test also compares four SQL window fields. It does not claim Spark parity for all geographic, merchant or graph features; those remain in the Python and SQL paths.
 
-Read [Feature engineering](FEATURE_ENGINEERING.md) for schema and implementation details.
+Read [Feature engineering](docs/FEATURE_ENGINEERING.md) for schema and implementation details.
 
 ## Machine learning methodology
 
@@ -261,7 +261,7 @@ Class imbalance is addressed through training-fold weighting or resampling in re
 - **Recall at fixed FPR:** examines how much fraud can be detected within an allowed false-positive rate. Reports distinguish diagnostic ROC values from thresholds frozen on development data and applied to holdout data.
 - **Review workload and estimated cost:** measure the operational effect of a score policy under stated assumptions.
 
-See [ML methodology](ML_METHODOLOGY.md) and [Model card](MODEL_CARD.md).
+See [ML methodology](docs/ML_METHODOLOGY.md) and [Model card](docs/MODEL_CARD.md).
 
 ## Model performance
 
@@ -326,7 +326,7 @@ Each ablation refits the selected model using the matching synthetic split. The 
 
 </details>
 
-The full [benchmark report](BENCHMARKS.md) includes baseline comparisons, class imbalance experiments, operating points and measurement scope. Machine-readable reports and plots live under [`reports/reference/`](reports/reference/).
+The full [benchmark report](docs/BENCHMARKS.md) includes baseline comparisons, class imbalance experiments, operating points and measurement scope. Machine-readable reports and plots live under [`reports/reference/`](reports/reference/).
 
 ## Risk policy and explainability
 
@@ -403,7 +403,7 @@ Promotion checks candidate results, artifact hashes, the compared incumbent and 
 
 Measurements used a laptop with Intel Core i7-14650HX and 15.71 GiB usable RAM. HTTP used one Locust user and one Uvicorn worker with SQLite. Kafka used one consumer and one partition; its throughput excludes polling and startup but includes scoring and transactional publication. Spark used local mode under WSL2. These are bounded engineering checks, not capacity estimates for a production cluster.
 
-Raw measurement summaries: [HTTP](docs/benchmarks/locust.json), [Kafka](docs/benchmarks/kafka-benchmark.json), [Spark](docs/benchmarks/spark-benchmark.json). See [verification report](FINAL_PROJECT_REPORT.md).
+Raw measurement summaries: [HTTP](docs/benchmarks/locust.json), [Kafka](docs/benchmarks/kafka-benchmark.json), [Spark](docs/benchmarks/spark-benchmark.json). See [verification report](docs/FINAL_PROJECT_REPORT.md).
 
 ## Quickstart
 
@@ -439,11 +439,11 @@ Existing installations can use their trusted serving artifacts instead. Never lo
 python -m fraudshield.resources
 ```
 
-The [deployment guide](DEPLOYMENT.md) provides the optional PostgreSQL, Redis, broker, Spark and MLflow profiles, fixture commands and environment settings. Full Compose and Redpanda runtime validation remain outstanding.
+The [deployment guide](docs/DEPLOYMENT.md) provides the optional PostgreSQL, Redis, broker, Spark and MLflow profiles, fixture commands and environment settings. Full Compose and Redpanda runtime validation remain outstanding.
 
 ### Suggested demonstration
 
-Start a normal replay from Transaction Simulator, then load the guided card-testing scenario. Inspect the incoming decisions, open a flagged transaction, review its SHAP contributions and add an investigation note. Switch to a crypto stream to inspect a wallet's two-hop graph. Compare the public temporal and reference evaluation protocols, then preview an alternative risk policy. The [five-minute demo guide](DEMO_GUIDE.md) contains a detailed sequence and drift fixture instructions.
+Start a normal replay from Transaction Simulator, then load the guided card-testing scenario. Inspect the incoming decisions, open a flagged transaction, review its SHAP contributions and add an investigation note. Switch to a crypto stream to inspect a wallet's two-hop graph. Compare the public temporal and reference evaluation protocols, then preview an alternative risk policy. The [five-minute demo guide](docs/DEMO_GUIDE.md) contains a detailed sequence and drift fixture instructions.
 
 ## API and integration
 
@@ -503,9 +503,9 @@ Backend coverage includes feature correctness, scoring, decision policies, publi
 For the full backend suite, with the virtual environment active:
 
 ```sh
-python -m pip install -r requirements-research.txt -r requirements-graph.txt -r requirements-stream.txt
-python -m pip install -r requirements-torch.txt --index-url https://download.pytorch.org/whl/cpu/
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements/research.txt -r requirements/graph.txt -r requirements/stream.txt
+python -m pip install -r requirements/torch.txt --index-url https://download.pytorch.org/whl/cpu/
+python -m pip install -r requirements/dev.txt
 python -m pip check
 python -m ruff check fraudshield scripts tests migrations
 python -m pytest -q
@@ -540,7 +540,8 @@ FraudShield/
 ├── scripts/              # Fixtures, launchers, benchmarking and verification
 ├── tests/                # Python regression and engineering tests
 ├── reports/reference/    # Saved research metrics and visualizations
-├── docs/                 # API, references, screenshots and benchmark evidence
+├── docs/                 # Technical guides, API reference, screenshots and benchmark evidence
+├── requirements/         # Optional dependency manifests by feature
 ├── .github/workflows/    # Hosted engineering validation
 ├── compose.yaml          # Lightweight service configuration
 ├── compose.engineering.yaml
@@ -550,16 +551,16 @@ FraudShield/
 
 | Document | Contents |
 |---|---|
-| [Architecture](ARCHITECTURE.md) | Request, scoring, persistence and release boundaries |
-| [Feature engineering](FEATURE_ENGINEERING.md) | Feature families and online/offline semantics |
-| [ML methodology](ML_METHODOLOGY.md) | Chronological evaluation, calibration and challenger selection |
-| [Benchmarks](BENCHMARKS.md) | Complete model and system results |
-| [Model card](MODEL_CARD.md) | Intended use, training data and ethical limitations |
-| [Dataset documentation](DATASET_DOCUMENTATION.md) | Data provenance and target definitions |
+| [Architecture](docs/ARCHITECTURE.md) | Request, scoring, persistence and release boundaries |
+| [Feature engineering](docs/FEATURE_ENGINEERING.md) | Feature families and online/offline semantics |
+| [ML methodology](docs/ML_METHODOLOGY.md) | Chronological evaluation, calibration and challenger selection |
+| [Benchmarks](docs/BENCHMARKS.md) | Complete model and system results |
+| [Model card](docs/MODEL_CARD.md) | Intended use, training data and ethical limitations |
+| [Dataset documentation](docs/DATASET_DOCUMENTATION.md) | Data provenance and target definitions |
 | [API reference](docs/API.md) | Routes, payloads, SSE and error handling |
-| [Deployment](DEPLOYMENT.md) | Local setup, optional infrastructure and hosting proposals |
-| [Demo guide](DEMO_GUIDE.md) | Guided walkthrough and drift evidence |
-| [Engineering verification](FINAL_PROJECT_REPORT.md) | Test evidence, audit results and remaining checks |
+| [Deployment](docs/DEPLOYMENT.md) | Local setup, optional infrastructure and hosting proposals |
+| [Demo guide](docs/DEMO_GUIDE.md) | Guided walkthrough and drift evidence |
+| [Engineering verification](docs/FINAL_PROJECT_REPORT.md) | Test evidence, audit results and remaining checks |
 | [Security](SECURITY.md) | Controls, dependency findings and operational gates |
 | [References](docs/REFERENCES.md) | Dataset terms and research attribution |
 

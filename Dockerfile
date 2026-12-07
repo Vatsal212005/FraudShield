@@ -5,13 +5,13 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
-COPY requirements.lock requirements-torch.txt ./
-COPY requirements-stream.txt ./
+COPY requirements.lock ./
+COPY requirements/torch.txt requirements/stream.txt ./requirements/
 ARG WITH_STREAM=0
 RUN python -m pip install --no-cache-dir -r requirements.lock \
-    && python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu -r requirements-torch.txt \
+    && python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu -r requirements/torch.txt \
     && python -m pip check
-RUN if [ "$WITH_STREAM" = "1" ]; then python -m pip install --no-cache-dir -r requirements-stream.txt; fi
+RUN if [ "$WITH_STREAM" = "1" ]; then python -m pip install --no-cache-dir -r requirements/stream.txt; fi
 COPY fraudshield/ fraudshield/
 COPY migrations/ migrations/
 COPY alembic.ini pyproject.toml ./
