@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from .inference import ScoringService
-from .synthetic import Mode, SCENARIOS, generate
+from .synthetic import SCENARIOS, Mode, generate
 
 logger = logging.getLogger(__name__)
 

@@ -18,7 +18,7 @@ from threadpoolctl import threadpool_limits
 from .config import Settings
 from .database import Feedback, IllicitWallet, Policy, Prediction, datetime_from, timestamp
 from .domain import Decision, Event, RiskDomain, Thresholds
-from .features import FEATURES, FEATURE_SCHEMA, WalletFact, offline_features
+from .features import FEATURE_SCHEMA, FEATURES, WalletFact, offline_features
 from .inference import ScoringService
 from .lifecycle import register_bundle
 from .models import CalibratedModel

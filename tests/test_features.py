@@ -1,15 +1,16 @@
 from datetime import timedelta
+from itertools import pairwise
 
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import START, event
 
 from fraudshield.features import WalletFact, offline_features
 from fraudshield.preprocessing import history
 from fraudshield.sequential import sequences
 from fraudshield.synthetic import SCENARIOS, generate
 from fraudshield.training import chronological_splits
-from conftest import START, event
 
 
 def test_velocity_uses_strictly_earlier_events_and_inclusive_lower_boundary():
@@ -75,7 +76,7 @@ def test_partitions_keep_equal_timestamps_together():
     times = np.repeat(np.arange(12), 4)
     labels = np.tile(np.array([0, 1]), 24)
     folds = chronological_splits(times, labels)
-    for earlier, later in zip(folds[:-1], folds[1:], strict=True):
+    for earlier, later in pairwise(folds):
         assert times[earlier][-1] < times[later][0]
     assert sum(len(labels[fold]) for fold in folds) == len(labels)
 

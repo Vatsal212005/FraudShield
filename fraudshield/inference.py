@@ -17,9 +17,18 @@ from sqlalchemy import or_, select, union
 from sqlalchemy.orm import Session
 
 from .config import Settings
-from .database import IllicitWallet, Policy, Prediction, datetime_from, make_engine, now_us, timestamp, write_session
+from .database import (
+    IllicitWallet,
+    Policy,
+    Prediction,
+    datetime_from,
+    make_engine,
+    now_us,
+    timestamp,
+    write_session,
+)
 from .domain import Decision, Event, RiskDomain, Thresholds
-from .features import FEATURES, FEATURE_SCHEMA, FeatureState, WalletFact
+from .features import FEATURE_SCHEMA, FEATURES, FeatureState, WalletFact
 from .models import CalibratedModel, rule_indicators
 from .online_history import HistoryCache
 

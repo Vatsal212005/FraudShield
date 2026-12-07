@@ -28,11 +28,10 @@ jobs:
             requirements.lock
             requirements-*.txt
       - run: |
-          python -m pip install -r requirements.lock -r requirements-research.txt -r requirements-graph.txt
+          python -m pip install -r requirements.lock -r requirements-research.txt -r requirements-graph.txt -r requirements-dev.txt
           python -m pip install --index-url https://download.pytorch.org/whl/cpu -r requirements-torch.txt
-          python -m pip install ruff
           python -m pip check
-      - run: ruff check fraudshield scripts tests migrations
+      - run: python -m ruff check fraudshield scripts tests migrations
       - run: python -m pytest -q
 
   frontend:

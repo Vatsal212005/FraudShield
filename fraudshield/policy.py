@@ -3,8 +3,14 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 from sklearn.metrics import (
-    average_precision_score, brier_score_loss, confusion_matrix, f1_score, precision_score,
-    recall_score, roc_auc_score, roc_curve,
+    average_precision_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+    roc_curve,
 )
 
 from .domain import Thresholds

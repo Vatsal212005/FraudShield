@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from .database import Prediction, timestamp
 from .domain import Event
-from .features import AccountHistory, FeatureState, WINDOWS
+from .features import WINDOWS, AccountHistory, FeatureState
 
 LOGGER = logging.getLogger(__name__)
 

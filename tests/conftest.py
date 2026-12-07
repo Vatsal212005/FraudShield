@@ -13,7 +13,7 @@ from fraudshield.api import create_app
 from fraudshield.config import Settings
 from fraudshield.domain import Event
 from fraudshield.evaluation import write_json
-from fraudshield.features import FEATURES, FEATURE_SCHEMA
+from fraudshield.features import FEATURE_SCHEMA, FEATURES
 from fraudshield.models import CalibratedModel
 from fraudshield.training import synthetic_datasets, train_tabular
 

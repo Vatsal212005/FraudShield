@@ -2,11 +2,11 @@ from concurrent.futures import ThreadPoolExecutor
 from time import monotonic, sleep
 
 import pytest
+from conftest import event
 from fastapi.testclient import TestClient
 
 from fraudshield.evaluation import write_json
 from fraudshield.features import offline_features
-from conftest import event
 
 
 def send(client: TestClient, item):

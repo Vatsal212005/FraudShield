@@ -19,8 +19,10 @@ def load(path):
 def report(root: Path, operations: Path) -> str:
     lines = [
         "# FraudShield benchmarks", "",
-        "Measured results are grouped by assessment protocol. AP means step-wise Average Precision. "
-        "Comparisons across different datasets or protocols do not control for prevalence or feature availability.", "",
+        (
+            "Measured results are grouped by assessment protocol. AP means step-wise Average Precision. "
+            "Comparisons across different datasets or protocols do not control for prevalence or feature availability."
+        ), "",
         "## Labeled holdout results", "",
         "| Dataset | Protocol | Estimator | Dataset rows | Holdout rows | Holdout prevalence | AP | ROC-AUC | F1 |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|",
@@ -62,8 +64,10 @@ def report(root: Path, operations: Path) -> str:
                 lines.append(f"| {row['candidate'].removeprefix('imbalance_')} | {float(row['ap']):.4f} | "
                              f"{float(row['recall_at_fpr_01']):.4f} |")
     lines += ["", "## Validation operating points", "",
-              "Example from the stored synthetic debit-card LightGBM validation grid. Cost assumptions and trade-offs "
-              "apply within this validation split.", "",
+              (
+                  "Example from the stored synthetic debit-card LightGBM validation grid. "
+                  "Cost assumptions and trade-offs apply within this validation split."
+              ), "",
               "| Review | Block | Review load | Precision | Recall | Estimated cost |", "|---:|---:|---:|---:|---:|---:|"]
     with (root / "synthetic_payment" / "thresholds_lightgbm.csv").open(newline="", encoding="utf-8-sig") as handle:
         grid = list(csv.DictReader(handle))
@@ -107,8 +111,10 @@ def report(root: Path, operations: Path) -> str:
                          f"{measured['http_p95_ms']} ms p95 and {measured['http_p99_ms']} ms p99. Mean history retrieval "
                          f"and model inference took {measured['feature_retrieval_ms']['mean']:.2f} ms "
                          f"and {measured['model_inference_ms']['mean']:.2f} ms, respectively.")
-    lines += ["", "These runs describe a single laptop with bounded workers and different timing scopes. "
-              "Spark ran locally on WSL2. The HTTP and broker checks used separate SQLite databases."]
+    lines += ["", (
+        "These runs describe a single laptop with bounded workers and different timing scopes. "
+        "Spark ran locally on WSL2. The HTTP and broker checks used separate SQLite databases."
+    )]
     return "\n".join(lines) + "\n"
 
 

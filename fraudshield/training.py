@@ -2,6 +2,7 @@ import argparse
 import logging
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
+from itertools import pairwise
 from pathlib import Path
 from time import perf_counter_ns
 from typing import Any
@@ -23,6 +24,7 @@ from .policy import Costs, evaluate, fixed_fpr, optimize
 from .synthetic import generate
 
 SUPERVISED = ("logistic", "random_forest", "xgboost", "lightgbm")
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -53,7 +55,7 @@ def chronological_splits(times: NDArray, labels: NDArray) -> tuple[slice, ...]:
         candidates = np.arange(minimum, maximum + 1)
         cuts.append(int(candidates[np.argmin(np.abs(boundaries[candidates] - fraction * len(times)))]))
     cuts.append(len(unique))
-    folds = tuple(slice(int(boundaries[i]), int(boundaries[j])) for i, j in zip(cuts[:-1], cuts[1:], strict=True))
+    folds = tuple(slice(int(boundaries[i]), int(boundaries[j])) for i, j in pairwise(cuts))
     if any(len(np.unique(labels[fold])) != 2 for fold in folds):
         raise ValueError("each temporal partition must contain both classes; use a larger temporal span")
     return folds
@@ -146,14 +148,12 @@ def run_experiment(
             if name == "transformer":
                 from .sequential import SequentialModel, sequences
 
-                sequence_data = sequences(dataset.events, x.to_numpy(dtype=np.float32))
-
-                def subset(fold: slice) -> tuple[NDArray, NDArray]:
-                    return sequence_data[0][fold], sequence_data[1][fold]
-
+                windows, valid = sequences(dataset.events, x.to_numpy(dtype=np.float32))
                 model = SequentialModel(seed, epochs)
-                model.fit(subset(train), y[train])
-                calibration_input, validation_input, test_input = map(subset, (calibrate, validate, test))
+                model.fit((windows[train], valid[train]), y[train])
+                calibration_input, validation_input, test_input = (
+                    (windows[fold], valid[fold]) for fold in (calibrate, validate, test)
+                )
             else:
                 calibration_input, validation_input, test_input = x.iloc[calibrate], x.iloc[validate], x.iloc[test]
                 if name == "rules":
@@ -191,10 +191,10 @@ def run_experiment(
                 model_file = output / f"{name}.joblib"
                 joblib.dump(calibrated if calibrated else model, model_file, compress=3)
                 mlflow.log_artifact(str(model_file), artifact_path="model")
-            logging.info("%s %s test AP %.4f", dataset.name, name, result["pr_auc"])
+            logger.info("%s %s test AP %.4f", dataset.name, name, result["pr_auc"])
             del model, calibrated, scorer, calibration_input, validation_input, test_input
             if name == "transformer":
-                del sequence_data
+                del windows, valid
         eligible = [name for name in SUPERVISED if name in metrics]
         if not eligible:
             raise ValueError("at least one supervised estimator is required")

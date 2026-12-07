@@ -22,7 +22,7 @@ pwsh -File scripts/start_console.ps1 -Demo -Production -Python (Get-Command pyth
 
 The launcher uses one worker, an isolated SQLite file and no Docker services. The [API contract](docs/API.md) covers evaluation and connection settings. Use `-BackendPort` and `-FrontendPort` for an isolated parallel demo only when there is sufficient memory.
 
-For the full backend suite, install `requirements-research.txt`, `requirements-graph.txt` and `requirements-stream.txt`, then install `requirements-torch.txt` using the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/). Run `python -m pip check` and `python -m pytest -q`. The Chrome test reads role keys, a scored replay ID and the frontend URL from environment variables. The [integration job](.github/workflows/engineering.yml) gives the complete seeded fixture and startup sequence.
+For the full backend suite, install `requirements-research.txt`, `requirements-graph.txt` and `requirements-stream.txt`, then install `requirements-torch.txt` using the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/). Run `python -m pip check` and `python -m pytest -q`. Install `requirements-dev.txt` and run `python -m ruff check fraudshield scripts tests migrations` to use the same pinned Ruff as CI. The Chrome test reads role keys, a scored replay ID and the frontend URL from environment variables. The [integration job](.github/workflows/engineering.yml) gives the complete seeded fixture and startup sequence.
 
 ## Docker Compose
 

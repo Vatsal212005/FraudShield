@@ -4,16 +4,17 @@ import json
 import os
 import shutil
 from dataclasses import replace
+from itertools import pairwise
 
 import joblib
 import mlflow
 import numpy as np
 import pytest
 import redis
+from conftest import event
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from conftest import event
 from fraudshield.api import create_app
 from fraudshield.config import Settings
 from fraudshield.database import Prediction, now_us
@@ -135,7 +136,7 @@ def test_matured_labels_stop_at_next_temporal_fold_and_gate_weak_models():
     labels = times % 2
     known = times + 5
     parts = fold_indices(times, labels, known)
-    assert all(known[part].max() < times[next_part].min() for part, next_part in zip(parts[:-1], parts[1:], strict=True))
+    assert all(known[part].max() < times[next_part].min() for part, next_part in pairwise(parts))
     incumbent = {"n": 140, "positives": 40, "pr_auc": .55, "recall": .7, "false_positive_rate": .03, "estimated_loss": 500}
     assert not promotion_gate(incumbent, incumbent)["eligible"]
     assert promotion_gate(incumbent | {"pr_auc": .58, "estimated_loss": 450}, incumbent)["eligible"]

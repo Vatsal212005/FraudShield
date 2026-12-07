@@ -15,7 +15,14 @@ from torch_geometric.nn import GATConv, GCNConv, SAGEConv
 from .config import Settings
 from .evaluation import write_json
 from .preprocessing import labels_for, read_csv
-from .research import baseline, digest_sources, memory_check, monitor_memory, rank_metrics, temporal_partitions
+from .research import (
+    baseline,
+    digest_sources,
+    memory_check,
+    monitor_memory,
+    rank_metrics,
+    temporal_partitions,
+)
 
 
 class Detector(nn.Module):

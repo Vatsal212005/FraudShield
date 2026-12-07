@@ -15,8 +15,15 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from .database import (
-    Case, Feedback, IllicitWallet, InvestigationNote, Prediction, datetime_from,
-    now_us, timestamp, write_session,
+    Case,
+    Feedback,
+    IllicitWallet,
+    InvestigationNote,
+    Prediction,
+    datetime_from,
+    now_us,
+    timestamp,
+    write_session,
 )
 from .domain import Decision, OpaqueID, RiskDomain, Thresholds, TransactionType
 from .inference import Scored, ScoringService

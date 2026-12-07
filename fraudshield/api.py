@@ -23,8 +23,18 @@ from starlette.concurrency import run_in_threadpool
 
 from .config import Settings
 from .console import build_router
-from .database import (Case, Feedback, IllicitWallet, InvestigationNote, Policy, Prediction, datetime_from, now_us,
-                       velocity_window_sql, write_session)
+from .database import (
+    Case,
+    Feedback,
+    IllicitWallet,
+    InvestigationNote,
+    Policy,
+    Prediction,
+    datetime_from,
+    now_us,
+    velocity_window_sql,
+    write_session,
+)
 from .domain import Decision, Event, OpaqueID, RiskDomain, Thresholds
 from .inference import Conflict, Scored, ScoringService, Unavailable, policy_data
 from .replay import Replay, ReplayControl, ReplayStart

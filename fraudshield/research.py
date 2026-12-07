@@ -9,6 +9,7 @@ import platform
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from importlib.metadata import version
+from itertools import pairwise
 from pathlib import Path
 from threading import Event, Thread
 from time import perf_counter
@@ -92,7 +93,7 @@ def temporal_partitions(times: np.ndarray, holdout_time: int, embargo: int, fold
     cuts = [boundary(float(value)) for value in np.linspace(0.28, 0.64, folds + 1)]
     result = [
         Fold(boundary(max(0.0, start / hold - 0.28)) if rolling else 0, earlier(start), start, end)
-        for start, end in zip(cuts[:-1], cuts[1:], strict=True)
+        for start, end in pairwise(cuts)
     ]
     fit = Fold(0, earlier(tune_end), tune_end, earlier(calibration_end))
     policy = slice(calibration_end, earlier(hold))
@@ -405,8 +406,8 @@ def workload_policies(times: np.ndarray, entities: np.ndarray | None, y: np.ndar
             fraudulent = y[indices] == 1
             card_discovery.append({
                 "reviewed": len(representatives),
-                "positive_cards": int(len(np.unique(entities[indices[fraudulent]]))),
-                "detected_cards": int(len(np.unique(entities[indices[flagged & fraudulent]]))),
+                "positive_cards": len(np.unique(entities[indices[fraudulent]])),
+                "detected_cards": len(np.unique(entities[indices[flagged & fraudulent]])),
                 "fraud_transactions": int((flagged & fraudulent).sum()),
                 "detected_amount": float((amount[indices]*fraudulent*flagged).sum()) if amount is not None else 0,
             })

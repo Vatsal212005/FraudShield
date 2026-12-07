@@ -1,18 +1,19 @@
 import argparse
 import subprocess
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import BinaryIO, Iterator
+from typing import BinaryIO
 from zipfile import ZipFile
 
 HANDBOOK = "https://github.com/Fraud-Detection-Handbook/simulated-data-raw.git"
 ELLIPTIC = "https://github.com/git-disl/EllipticPlusPlus.git"
 HANDBOOK_REV = "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a"
 ELLIPTIC_REV = "08fe6aded83afb97bf5a79a71130f542ca783c2e"
-ELLIPTIC_FILES = ",".join((
-    "Transactions Dataset/*.csv", "Actors Dataset/wallets_features.csv", "Actors Dataset/wallets_classes.csv",
-    "Actors Dataset/AddrTx_edgelist.csv", "Actors Dataset/TxAddr_edgelist.csv",
-))
+ELLIPTIC_FILES = (
+    "Transactions Dataset/*.csv,Actors Dataset/wallets_features.csv,Actors Dataset/wallets_classes.csv,"
+    "Actors Dataset/AddrTx_edgelist.csv,Actors Dataset/TxAddr_edgelist.csv"
+)
 
 
 def run(*command: str) -> None:

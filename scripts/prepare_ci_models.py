@@ -7,7 +7,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from fraudshield.evaluation import write_json
-from fraudshield.features import FEATURES, FEATURE_SCHEMA
+from fraudshield.features import FEATURE_SCHEMA, FEATURES
 from fraudshield.models import CalibratedModel
 from fraudshield.training import synthetic_datasets, train_tabular
 

@@ -6,7 +6,8 @@ import os
 import platform
 import sqlite3
 from pathlib import Path
-from threading import Event as ThreadEvent, Thread
+from threading import Event as ThreadEvent
+from threading import Thread
 from time import perf_counter
 
 from .features import WINDOWS
@@ -17,7 +18,8 @@ PARITY_FIELDS = (*WINDOWS, "historical_mean_amount", "seconds_since_previous",
 
 
 def features(frame):
-    from pyspark.sql import Window, functions as F
+    from pyspark.sql import Window
+    from pyspark.sql import functions as F
 
     by_account = Window.partitionBy("account_id").orderBy("event_us")
     prior = by_account.rangeBetween(Window.unboundedPreceding, -1)

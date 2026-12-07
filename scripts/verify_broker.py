@@ -14,8 +14,17 @@ from fraudshield.config import Settings
 from fraudshield.database import Prediction, make_engine
 from fraudshield.domain import Decision
 from fraudshield.resources import check_headroom
-from fraudshield.streaming import (ALERTS, DEAD_LETTER, PREDICTIONS, SOURCE, brokers,
-                                    lag, produce_demo, run_consumer, topics)
+from fraudshield.streaming import (
+    ALERTS,
+    DEAD_LETTER,
+    PREDICTIONS,
+    SOURCE,
+    brokers,
+    lag,
+    produce_demo,
+    run_consumer,
+    topics,
+)
 
 
 def read_outputs(timeout: int = 20) -> dict:
