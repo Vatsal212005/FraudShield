@@ -1,0 +1,29 @@
+{
+  "mode": "local synchronous HTTP",
+  "expected_events": 400,
+  "seed": 43,
+  "requests": 400,
+  "errors": 0,
+  "error_rate": 0.0,
+  "avg_http_ms": 22.241884749382734,
+  "http_p50_ms": 20,
+  "http_p95_ms": 30,
+  "http_p99_ms": 62,
+  "requests_per_second": 44.52705049178309,
+  "users": 1,
+  "feature_retrieval_ms": {
+    "n": 400,
+    "mean": 1.12209425,
+    "p95": 2.460649999999998
+  },
+  "model_inference_ms": {
+    "n": 400,
+    "mean": 3.6624945,
+    "p95": 7.9192599999999915
+  },
+  "decision_latency_ms": {
+    "n": 400,
+    "mean": 6.185416500000001,
+    "p95": 11.254109999999988
+  }
+}

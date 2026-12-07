@@ -1,0 +1,34 @@
+{
+  "master": "local[1]",
+  "spark_version": "4.1.4",
+  "python": "3.12.3",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 24,
+  "driver_memory": "640m",
+  "shuffle_partitions": 2,
+  "rows": 3000,
+  "parity": {
+    "rows": 3000,
+    "python_fields": [
+      "count_1m",
+      "count_5m",
+      "count_1h",
+      "count_24h",
+      "historical_mean_amount",
+      "seconds_since_previous",
+      "failed_count_24h",
+      "new_device",
+      "other_accounts_on_device"
+    ],
+    "sql_fields": [
+      "count_1m",
+      "count_5m",
+      "count_1h",
+      "count_24h"
+    ]
+  },
+  "local_mode": true,
+  "spark_start_seconds": 40.661050813,
+  "read_transform_write_seconds": 18.112518819,
+  "peak_local_process_tree_rss_mib": 1491.45
+}

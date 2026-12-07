@@ -1,0 +1,25 @@
+{
+  "processed": 122,
+  "group": "fraudshield-scoring-v1",
+  "busy_seconds": 2.5710848000016995,
+  "busy_records_per_second": 47.45078808754941,
+  "measurement": "scoring and transactional publication, excluding polling and startup",
+  "predictions": 120,
+  "alerts": 15,
+  "dead_letters": 1,
+  "lag": {
+    "topic": "fraudshield.transactions",
+    "group": "fraudshield-scoring-v1",
+    "partitions": [
+      {
+        "partition": 0,
+        "committed": 122,
+        "high": 122,
+        "lag": 0
+      }
+    ],
+    "total_lag": 0
+  },
+  "duplicate_inputs": 1,
+  "seed": 43
+}
