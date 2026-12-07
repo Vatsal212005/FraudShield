@@ -20,8 +20,12 @@ async function raw(page: Page, path: string) {
 }
 
 test("authenticates analyst roles, settings, theme switching, and system health", async ({ page }) => {
+  const workspaceAccess = page.getByRole("main").locator("section").filter({
+    has: page.getByRole("heading", { name: "Workspace access", exact: true }),
+  });
+  const signedOut = workspaceAccess.getByText("Signed out", { exact: true });
   await page.goto("/settings");
-  await expect(page.getByText("Signed out", { exact: true })).toBeVisible();
+  await expect(signedOut).toBeVisible();
   await page.getByLabel("Access key").fill("incorrect-key");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Access key rejected" })).toBeVisible();
@@ -42,7 +46,7 @@ test("authenticates analyst roles, settings, theme switching, and system health"
   await page.goto("/settings");
   await expect(page.getByText("console-e2e", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page.getByText("Signed out", { exact: true })).toBeVisible();
+  await expect(signedOut).toBeVisible();
   expect((await page.request.get("/api/service/v1/models/versions")).status()).toBe(401);
 });
 
