@@ -1,0 +1,142 @@
+name: FraudShield engineering checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.lock
+            requirements-*.txt
+      - run: |
+          python -m pip install -r requirements.lock -r requirements-research.txt -r requirements-graph.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu -r requirements-torch.txt
+          python -m pip install ruff
+          python -m pip check
+      - run: ruff check fraudshield scripts tests migrations
+      - run: python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: |
+          python -m pip install -r requirements.lock
+          python -m scripts.prepare_ci_models
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+      - run: |
+          cd frontend
+          npx playwright install --with-deps chrome
+      - name: start isolated services and score fixture
+        run: |
+          analyst="$(python -c 'import secrets; print(secrets.token_urlsafe(30))')"
+          admin="$(python -c 'import secrets; print(secrets.token_urlsafe(30))')"
+          echo "::add-mask::$analyst"
+          echo "::add-mask::$admin"
+          export FRAUDSHIELD_OPERATOR_KEY="$analyst" FRAUDSHIELD_ADMIN_KEY="$admin" FRAUDSHIELD_REQUIRE_AUTH=1
+          export FRAUDSHIELD_DATABASE_URL=sqlite:///data/ci-demo.db FRAUDSHIELD_MODEL_DIR=data/ci-models
+          python -m alembic upgrade head
+          python -m uvicorn fraudshield.api:app --host 127.0.0.1 --port 8000 > data/ci-backend.log 2>&1 &
+          cp -r frontend/.next/static frontend/.next/standalone/.next/
+          PORT=3000 HOSTNAME=127.0.0.1 node frontend/.next/standalone/server.js > data/ci-frontend.log 2>&1 &
+          for url in http://127.0.0.1:8000/readyz http://127.0.0.1:3000/settings; do
+            curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-max-time 45 "$url" > /dev/null
+          done
+          stream="$(curl --fail --silent --max-time 10 -H "X-API-Key: $analyst" -H 'Content-Type: application/json'             -d '{"mode":"increased_fraud","seed":43,"count":540,"events_per_second":90}'             http://127.0.0.1:8000/v1/simulation/start | jq -er .stream)"
+          for _ in $(seq 1 45); do
+            state="$(curl --fail --silent --max-time 5 -H "X-API-Key: $analyst"               http://127.0.0.1:8000/v1/simulation | jq -er .state)"
+            if [ "$state" = completed ]; then break; fi
+            test "$state" != failed
+            sleep 1
+          done
+          test "$state" = completed
+          cd frontend
+          FRAUDSHIELD_E2E_ANALYST_KEY="$analyst" FRAUDSHIELD_E2E_ADMIN_KEY="$admin"             FRAUDSHIELD_E2E_DEMO_STREAM="$stream" npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: integration-logs
+          path: |
+            data/ci-backend.log
+            data/ci-frontend.log
+            frontend/test-results
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile lightweight config --quiet
+      - run: docker compose -f compose.yaml -f compose.engineering.yaml --profile full --profile spark config --quiet
+      - run: docker build -t fraudshield-backend:ci .
+      - run: docker build -t fraudshield-console:ci frontend
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install pip-audit==2.10.1
+      - run: |
+          sed 's/+cpu$//' requirements-torch.txt > "$RUNNER_TEMP/torch-audit.txt"
+          python -m pip_audit --no-deps --disable-pip \
+            -r requirements.lock -r requirements-stream.txt -r requirements-spark.txt \
+            -r requirements-research.txt -r requirements-graph.txt -r requirements-ops.txt \
+            -r "$RUNNER_TEMP/torch-audit.txt"
+      - run: npm --prefix frontend audit
+      - run: docker run --rm -v "$PWD:/src:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git --redact --no-banner /src

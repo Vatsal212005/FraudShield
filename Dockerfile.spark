@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-21-jre-headless && rm -rf /var/lib/apt/lists/*
+ENV SPARK_LOCAL_IP=127.0.0.1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+COPY requirements-spark.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-spark.txt numpy==2.3.4 pyarrow==23.0.1 psutil==7.2.2 pydantic==2.11.7 networkx==3.5 sqlalchemy==2.0.44
+COPY fraudshield/ fraudshield/
+ENTRYPOINT []
